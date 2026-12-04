@@ -14,6 +14,7 @@ SEEDS = (
     ('es-ES', 'qwerty', [('casa','casa'), ('si','si'), ('sí','si'), ('niño','niño'), ('caminando','caminando'), ('zzqnonword','zzqnonword')]),
     ('fr-FR', 'azerty', [('école','ecole'), ('l’école','lecole'), ('cœur','cour'), ('français','francais'), ('mangeaient','mangeaient'), ('zzqnonword','zzqnonword')]),
     ('de-DE', 'qwertz', [('schön','schon'), ('schon','schon'), ('Straße','strase'), ('Häuser','hauser'), ('Krankenhaus','krankenhaus'), ('zzqnonword','zzqnonword')]),
+    ('pl-PL', 'qwerty', [('cześć','czesc'), ('żółć','zolc'), ('gęślą','gesla'), ('jaźń','jazn'), ('przykład','przyklad'), ('zzqnonword','zzqnonword')]),
 )
 cases = []
 for locale, layout, words in SEEDS:

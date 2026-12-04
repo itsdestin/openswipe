@@ -970,7 +970,7 @@ private slots:
         QTest::qWait(200);
         QCOMPARE(kb.text().toLower(), QStringLiteral("a"));   // the swipe added nothing, committed or composing
         auto *words = kb.note()->findChild<QQuickItem *>("swipeLanguageNoteText");
-        QVERIFY(words && words->property("text").toString().startsWith(QStringLiteral("Swipe works in English, Spanish, French and German.")));
+        QVERIFY(words && words->property("text").toString().startsWith(QStringLiteral("Swipe works in English, Spanish, French, German and Polish.")));
         // 3) the next touch dismisses it and types normally.
         kb.touch(QEventPoint::Pressed, g); kb.touch(QEventPoint::Released, g);
         QTRY_VERIFY_WITH_TIMEOUT(!kb.noteVisible(), 2000);

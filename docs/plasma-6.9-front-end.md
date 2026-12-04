@@ -16,8 +16,9 @@ keyboard. The 6.9 path needs no FUTO file and no Qt Virtual Keyboard.
 
 ## How the 6.9 front end works
 
-1. **Packages.** At every launch `integration/plasma69.py` copies KDE's English, Spanish (ES/MX), French (FR/CA) and
-   German packages into `~/.local/share/swipe-keyboard/overlay/plasma/keyboard/keyboardpackages/`, with the same ids.
+1. **Packages.** At every launch `integration/plasma69.py` copies KDE's English, Spanish (ES/MX), French (FR/CA),
+   German and Polish packages into
+   `~/.local/share/swipe-keyboard/overlay/plasma/keyboard/keyboardpackages/`, with the same ids.
    Each letter layout's file (`"Files": {"main": …}` on master, `"File": …` with MR !179) points at a generated wrapper
    `SwipeKeyboard<Name>.qml` next to KDE's file. KDE's files are never modified. The launcher puts the overlay first in
    `XDG_DATA_DIRS` for the keyboard process only, and passes the generated ids in `SWIPEKB_PLASMA69_PACKAGES`.
@@ -41,7 +42,7 @@ keyboard. The 6.9 path needs no FUTO file and no Qt Virtual Keyboard.
 
 ## What works, what is missing compared with 6.7/6.8
 
-Works: swipe typing (en, es, fr, de; QWERTY/AZERTY/QWERTZ, desktop variants), automatic spaces, capital from Shift,
+Works: swipe typing (en, es, fr, de, pl; QWERTY/AZERTY/QWERTZ, desktop variants), automatic spaces, capital from Shift,
 the swiped word's alternatives, whole-word Backspace, completion with one-letter corrections, next-word suggestions,
 tap-to-swap, the spacebar cursor slide (same feel as 0.4.0: half a key before it starts, one character per tenth of
 a key, up to 3x for a flick; a tap still types a space), texting words, the swear-word rule, learning (same `learn-typing` switch, same `learning/LANG.swklearn`

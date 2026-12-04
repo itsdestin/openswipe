@@ -24,6 +24,14 @@ private slots:
         QVERIFY(lookupForm("schon","de")!=lookupForm("schön","de"));
         QCOMPARE(popupBase(U'é', "fr"), U'e'); QCOMPARE(popupBase(U'ñ', "es"), U'ñ');
         QCOMPARE(popupBase(U'ö', "de"), U'o');
+        QCOMPARE(popupBase(U'ą', "pl"), U'a'); QCOMPARE(popupBase(U'ć', "pl"), U'c');
+        QCOMPARE(popupBase(U'ę', "pl"), U'e'); QCOMPARE(popupBase(U'ł', "pl"), U'l');
+        QCOMPARE(popupBase(U'ń', "pl"), U'n'); QCOMPARE(popupBase(U'ó', "pl"), U'o');
+        QCOMPARE(popupBase(U'ś', "pl"), U's'); QCOMPARE(popupBase(U'ź', "pl"), U'z');
+        QCOMPARE(popupBase(U'ż', "pl"), U'z');
+        QCOMPARE(displayForm(QString::fromUtf8("za\xc5\xbc\xc3\xb3\xc5\x82\xc4\x87 g\xc4\x99\xc5\x9bl\xc4\x85 ja\xc5\xba\xc5\x84")),
+                 QString::fromUtf8("zażółć gęślą jaźń"));
+        QVERIFY(lookupForm("zolc", "pl") != lookupForm("żółć", "pl"));
     }
     void sharedContextParity() {
         for (const auto &text:QStringList{"price $5 can't foo:bar", "Bonjour. l’école, Straße sí", "hello, world! next", "one\u00a0two"}) {

@@ -6,7 +6,7 @@
 pkgname=swipe-keyboard
 pkgver=0.6.2
 pkgrel=1
-pkgdesc='English, Spanish, French and German swipe typing, completions and next-word suggestions for Plasma Keyboard'
+pkgdesc='English, Spanish, French, German and Polish swipe typing, completions and next-word suggestions for Plasma Keyboard'
 arch=('x86_64')
 url='https://github.com/itsdestin/openswipe'
 # WHY these licences (owner decision 2026-10-23: MIT where possible; each data file keeps its own, see REUSE.toml):

@@ -1,8 +1,8 @@
 # Offline language fixtures (not language certification)
 
 `synthetic-centered-v1.json` is reproduced by `python3 bench/languages/make-seeds.py`.
-These 30 hand-authored seeds have **not** been reviewed by native speakers. They are
-not human swipes, a corpus sample, or a held-out accuracy estimate. No thresholds
+These 36 hand-authored seeds (12 English, 6 each Spanish, French, German and Polish) have **not** been
+reviewed by native speakers. They are not human swipes, a corpus sample, or a held-out accuracy estimate. No thresholds
 are attached. `zzqnonword` is deliberately dictionary-absent; it remains a miss.
 Other misses, including accents, apostrophes, inflections and German capitalization,
 are retained. Do not tune/filter the recognizer to make this scoreboard look better.
@@ -10,7 +10,7 @@ are retained. Do not tune/filter the recognizer to make this scoreboard look bet
 Geometry is an authored three-row 100-pixel grid, with an extra Spanish ñ. It is
 not a capture of stock/device layout. `traceKeys` explicitly chooses measured
 base keys for accents/ligatures and omits apostrophes: e.g. `l’école` → `lecole`,
-`Straße` → `strase`. Each segment has eight equally spaced points 16ms apart.
+`Straße` → `strase`, `żółć` → `zolc`. Each segment has eight equally spaced points 16ms apart.
 No timing/quality realism is implied by these choices.
 
 Run a built `swipekb-language-bench --dataset <json> --model-root <verified English root>

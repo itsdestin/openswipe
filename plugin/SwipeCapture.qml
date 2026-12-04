@@ -580,7 +580,7 @@ Item {
     }
 
     // --- Issue #27: say why swiping does nothing when the language cannot swipe -----------------------------------
-    // WHY: in a language OpenSwipe has no swipe support for (Italian, Polish...), swiping used to fail silently: the
+    // WHY: in a language OpenSwipe has no swipe support for (Italian, Dutch...), swiping used to fail silently: the
     // stock keyboard typed only the one letter under the lifted finger and the person thought the keyboard was broken.
     // Owner's rule: a note ONLY after a clear swipe, never for people who just tap.
     // "Clear swipe" = the finger passed over this many different letter keys AND travelled further than one key width from

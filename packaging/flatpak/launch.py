@@ -58,9 +58,9 @@ def follow_dark_mode(config_home, dark):
 # English as a second language (issue #27, Destin 2026-11-27: "Flatpak only; native package leaves computer's keyboard
 # settings alone").
 # WHY: this app keeps its OWN Plasma Keyboard settings file (empty at first), and with it empty Plasma Keyboard uses the
-# computer's language and ignores the language list in System Settings. Swiping only exists in English, Spanish, French and
-# German, so on any other computer language the keyboard typed but a swipe produced a single letter, with no hint why. So
-# when the file has no language choice yet AND the computer's language cannot swipe, we write "computer language, then
+# computer's language and ignores the language list in System Settings. Swiping only exists in English, Spanish, French,
+# German and Polish, so on any other computer language the keyboard typed but a swipe produced a single letter, with no
+# hint why. So when the file has no language choice yet AND the computer's language cannot swipe, we write "computer language, then
 # English": their language stays first, and the globe key appears so they can reach English. A choice already in the file
 # is never touched (person or the language settings window put it there). Gaming Mode's background program applies this same
 # English-second rule itself, in memory, so it does not depend on this launcher having run first. If the computer's language
@@ -71,7 +71,7 @@ def follow_dark_mode(config_home, dark):
 # it is non-empty and whose settings window moves the old list into it. When the manifest moves to such a version this rule
 # MUST be revisited (write the new key instead); a test in tests/packaging fails when the pinned version changes, so it
 # cannot be forgotten. Until then, if that newer key is already filled in we leave the file alone (our line would be ignored).
-SWIPE_LANGUAGES = ('en', 'es', 'fr', 'de')
+SWIPE_LANGUAGES = ('en', 'es', 'fr', 'de', 'pl')
 LOCALE_SHAPE = re.compile(r'^[A-Za-z]{2,3}(_[A-Za-z0-9]+)?$')
 
 

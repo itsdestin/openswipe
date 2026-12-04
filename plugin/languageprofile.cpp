@@ -34,7 +34,7 @@ QString canonicalLocale(const QString &locale)
     // WHY reject unknown suffixes rather than accidentally selecting an unrelated language model.
     if (i != parts.size()) return {};
     // WHY these profiles declare Latin only; BCP47 suppress-script removes redundant Latn without losing region.
-    if (parts.size()>1 && parts[1]=="Latn" && QStringList{"en","es","fr","de"}.contains(parts[0])) parts.removeAt(1);
+    if (parts.size()>1 && parts[1]=="Latn" && QStringList{"en","es","fr","de","pl"}.contains(parts[0])) parts.removeAt(1);
     return parts.join('-');
 }
 bool isLatinScriptLanguage(const QString &locale)
@@ -56,8 +56,8 @@ bool runningInOpenSwipeFlatpak()
 }
 QString unsupportedLanguageNote(const QStringList &enabledLocales, const std::function<bool(const QString &)> &canSwipe, bool flatpak)
 {
-    // WHY the same four languages as resolveProfile(): this sentence must name what actually swipes.
-    static const QStringList supported{"en","es","fr","de"};
+    // WHY the same five languages as resolveProfile(): this sentence must name what actually swipes.
+    static const QStringList supported{"en","es","fr","de","pl"};
     bool switchable=false;
     for (const auto &l:enabledLocales) {
         if (!supported.contains(canonicalLocale(l).section('-',0,0))) continue;
@@ -66,7 +66,7 @@ QString unsupportedLanguageNote(const QStringList &enabledLocales, const std::fu
         // Runs only when a note is about to be shown (rare), never per touch.
         if (!canSwipe || canSwipe(l)) { switchable=true; break; }
     }
-    const QString base=QStringLiteral("Swipe works in English, Spanish, French and German. ");
+    const QString base=QStringLiteral("Swipe works in English, Spanish, French, German and Polish. ");
     if (switchable) return base+QStringLiteral("Tap \U0001F310 to switch.");
     // WHY a different sentence in the Flatpak: its keyboard has its own language list; the desktop's System Settings
     // page does not reach it. `flatpak` is decided once by the caller (runningInOpenSwipeFlatpak()), so tests are exact.
@@ -140,7 +140,7 @@ static QJsonObject readObject(const QString &path)
     return QJsonDocument::fromJson(file.readAll()).object();
 }
 static bool contains(const QJsonValue &v, const QString &value) { return v.toArray().contains(value); }
-// WHY one checker for every language: English (no manifest) and es/fr/de (manifest) must accept exactly the same
+// WHY one checker for every language: English (no manifest) and es/fr/de/pl (manifest) must accept exactly the same
 // next-word files. Everything is judged against the repository lock, never against what a manifest claims:
 // the n-gram + word list, the credit file and all licence/notice texts that must travel with them.
 struct ContextFiles { QString model, vocab, nwp; };
@@ -281,9 +281,9 @@ ProfileSnapshot resolveProfile(const QString &locale, const QString &layoutId, c
     // WHY the script check comes first (issue #27 review): the swipe note says "add a supported language", which is only
     // sensible for a Latin-alphabet language the keyboard could be switched away from. Russian, Greek, Hindi... are another
     // problem (another alphabet), so even a layout id that looks like "qwerty" must never earn that note.
-    if (!QStringList{"es","fr","de"}.contains(p.effectiveLanguage) && !isLatinScriptLanguage(p.effectiveLanguage))
+    if (!QStringList{"es","fr","de","pl"}.contains(p.effectiveLanguage) && !isLatinScriptLanguage(p.effectiveLanguage))
         return unavailable(p,"Unsupported script; these profiles declare Latin only");
-    if (!QStringList{"es","fr","de"}.contains(p.effectiveLanguage)) return unavailable(p,UnsupportedLanguageReason);
+    if (!QStringList{"es","fr","de","pl"}.contains(p.effectiveLanguage)) return unavailable(p,UnsupportedLanguageReason);
     // WHY no opt-in: the existing Qt language selection is the owner's approved selection contract.
     const auto m=readObject(QDir(root).filePath(p.effectiveLanguage+".json"));
     if (m.isEmpty()) return unavailable(p,"Language pack manifest missing or invalid");

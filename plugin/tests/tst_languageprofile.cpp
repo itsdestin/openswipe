@@ -54,7 +54,7 @@ private slots:
     }
     // ---- texting abbreviations and slang (packaging/texting-words) ----
     void textingListsLoadForEveryLanguage() {
-        for (const auto &[language, minimum] : std::initializer_list<std::pair<const char *, size_t>>{{"en", 90}, {"es", 45}, {"fr", 45}, {"de", 40}}) {
+        for (const auto &[language, minimum] : std::initializer_list<std::pair<const char *, size_t>>{{"en", 90}, {"es", 45}, {"fr", 45}, {"de", 40}, {"pl", 45}}) {
             const auto words = textingWords(language);
             QVERIFY2(words.size() >= minimum, language);
             QSet<QString> seen;
@@ -141,7 +141,7 @@ private slots:
     void onlyLatinScriptLanguagesEarnTheUnsupportedLanguageReason() {
         // Issue #27 review: the swipe note's reason must never fire for another alphabet, even with a "qwerty" layout id.
         QTemporaryDir dir;
-        for (const auto &l : {"it_IT", "pl", "pt-BR", "nl", "tr_TR", "sv"}) {
+        for (const auto &l : {"it_IT", "ca_ES", "pt-BR", "nl", "tr_TR", "sv"}) {
             QVERIFY2(isLatinScriptLanguage(l), l);
             QCOMPARE(resolveProfile(l,"qwerty","Latin",dir.path()).unavailableReason, QString(UnsupportedLanguageReason));
         }

@@ -198,20 +198,23 @@ class LayoutTests(unittest.TestCase):
             self.assertEqual((dst / 'precious').read_text(), 'keep')
 
     # ---- Issue #27: the note-only hook for every other Latin layout -------------------------------------------------
-    def test_other_latin_layouts_get_the_note_only_hook_and_keep_their_input_method(self):
+    def test_latin_layouts_get_the_right_hook_and_keep_their_input_method(self):
         with tempfile.TemporaryDirectory() as tmp:
             src, dst = Path(tmp) / 'stock', Path(tmp) / 'overlay'
-            for locale in ('en_US', 'it_IT', 'pl_PL', 'pt_BR'):
+            for locale in ('en_US', 'pl_PL', 'it_IT', 'pt_BR'):
                 (src / locale).mkdir(parents=True)
                 (src / locale / 'main.qml').write_text(STOCK.replace('text: "q"', f'text: "{locale}"'))
             (src / 'ru_RU').mkdir()
             (src / 'ru_RU/main.qml').write_text(STOCK.replace('InputEngine.InputMode.Latin', 'InputEngine.InputMode.Cyrillic'))
             before_ru = (src / 'ru_RU/main.qml').read_text()
             self.layout.build_overlay(src, dst)
-            full = (dst / 'en_US/main.qml').read_text()
-            self.assertIn('createInputMethod', full)
-            self.assertIn('SwipeInputMethod {}', full)
-            for locale in ('it_IT', 'pl_PL', 'pt_BR'):
+            for locale in ('en_US', 'pl_PL'):
+                with self.subTest(locale=locale):
+                    full = (dst / locale / 'main.qml').read_text()
+                    self.assertIn('createInputMethod', full)
+                    self.assertIn('SwipeInputMethod {}', full)
+                    self.assertNotIn('noteOnly: true', full)
+            for locale in ('it_IT', 'pt_BR'):
                 with self.subTest(locale=locale):
                     result = (dst / locale / 'main.qml').read_text()
                     # Qt's own input method (and its suggestions) stays: nothing creates or replaces one.
@@ -246,15 +249,15 @@ class LayoutTests(unittest.TestCase):
             (src / 'en_US/main.qml').write_text(STOCK)
             (src / 'it_IT').mkdir()
             (src / 'it_IT/main.qml').write_text(STOCK.replace('    SpaceKey {}', '    SpaceKey {}\n function createInputMethod() { return null }'))
-            (src / 'pl_PL').mkdir()
-            (src / 'pl_PL/main.qml').write_text('garbage that is not a layout')
+            (src / 'ca_ES').mkdir()
+            (src / 'ca_ES/main.qml').write_text('garbage that is not a layout')
             (src / 'nl_NL').mkdir()      # fallback marker pointing nowhere known
             (src / 'nl_NL/main.fallback').write_text('en_US')
             self.layout.build_overlay(src, dst)
             self.assertIn('SwipeInputMethod {}', (dst / 'en_US/main.qml').read_text())
             self.assertIn('createInputMethod', (dst / 'it_IT/main.qml').read_text())   # customised: left exactly as it was
             self.assertNotIn('noteOnly', (dst / 'it_IT/main.qml').read_text())
-            self.assertEqual((dst / 'pl_PL/main.qml').read_text(), 'garbage that is not a layout')
+            self.assertEqual((dst / 'ca_ES/main.qml').read_text(), 'garbage that is not a layout')
 
     def test_real_stock_tree_gets_exactly_the_documented_hooks(self):
         stock = Path('/usr/share/plasma/keyboard/layouts')
@@ -264,7 +267,8 @@ class LayoutTests(unittest.TestCase):
             dst = Path(tmp) / 'overlay'
             self.layout.build_overlay(stock, dst)
             self.assertIn('SwipeInputMethod {}', (dst / 'en_US/main.qml').read_text())
-            for locale in ('it_IT', 'pl_PL', 'pt_BR'):
+            self.assertIn('SwipeInputMethod {}', (dst / 'pl_PL/main.qml').read_text())
+            for locale in ('it_IT', 'pt_BR'):
                 with self.subTest(locale=locale):
                     result = (dst / locale / 'main.qml').read_text()
                     self.assertNotIn('createInputMethod', result)

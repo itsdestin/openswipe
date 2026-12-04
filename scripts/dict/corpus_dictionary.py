@@ -38,7 +38,7 @@ import combined  # noqa: E402
 # ("pdf", "jpg", "com" are things people do type, so they stay.)
 WEB_DEBRIS = frozenset("http https www html htm php aspx href nbsp utm xml json cgi css src img".split())
 # WHY explicit one-letter words: a corpus counts every list label ("b", "c", "x") as a word.
-SINGLE_LETTERS = {"es": "aeouy", "fr": "aàyô", "de": "", "en": ""}
+SINGLE_LETTERS = {"es": "aeouy", "fr": "aàyô", "de": "", "en": "", "pl": "aiouwz"}
 
 
 def read_counts(path):
@@ -261,7 +261,7 @@ def english_entries(counts_path, base, casing_paths, maximum=250000, typo_ratio=
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--lang", required=True, choices=["en", "es", "fr", "de"])
+    ap.add_argument("--lang", required=True, choices=["en", "es", "fr", "de", "pl"])
     ap.add_argument("--counts", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--max", type=int)

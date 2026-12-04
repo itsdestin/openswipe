@@ -8,7 +8,7 @@ Version: 0.6.2
 # update site, integration/update.py), and the file name must differ from other targets' on a release page.
 %global update_target tumbleweed
 Release: 1.%{update_target}
-Summary: English, Spanish, French and German swipe typing, completions and next-word suggestions for Plasma Keyboard
+Summary: English, Spanish, French, German and Polish swipe typing, completions and next-word suggestions for Plasma Keyboard
 # WHY these licences (owner decision 2026-10-23: MIT where possible; each data file keeps its own, see REUSE.toml):
 # engine, tools, launcher MIT; the keyboard add-on layers that plug into GPL code (Qt Virtual Keyboard plugin, Plasma 6.9
 # front end) GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL; AOSP word list Apache-2.0; FineWeb text
@@ -44,7 +44,7 @@ Requires: (qt6-virtualkeyboard if plasma6-keyboard < 6.8.80)
 # RPM generates the other Qt/KF/libstdc++ ABI dependencies automatically from installed ELF.
 
 %description
-English (US/UK), Spanish, French and German swipe typing, current-word completions and next-word suggestions for
+English (US/UK), Spanish, French, German and Polish swipe typing, current-word completions and next-word suggestions for
 KDE's on-screen keyboard, with its own open swipe engine. Everything runs offline on this computer.
 Installing it changes nothing on its own: each user turns it on with "swipe-keyboard enable" (or picks it in System
 Settings), and "swipe-keyboard disable" puts their previous keyboard back.

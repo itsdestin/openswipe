@@ -525,7 +525,7 @@ private Q_SLOTS:
         // answer anywhere. A supported language whose pack is MISSING must not count as "one tap away".
         const auto yes = [](const QString &) { return true; };
         const QString globe = swipekb::unsupportedLanguageNote({QStringLiteral("it_IT"), QStringLiteral("de_DE")}, yes, false);
-        QVERIFY2(globe.startsWith(QStringLiteral("Swipe works in English, Spanish, French and German.")), qPrintable(globe));
+        QVERIFY2(globe.startsWith(QStringLiteral("Swipe works in English, Spanish, French, German and Polish.")), qPrintable(globe));
         QVERIFY(globe.contains(QStringLiteral("Tap ")) && !globe.contains(QStringLiteral("System Settings")));
         QTemporaryDir emptyDir;
         const QByteArray oldModel = qgetenv("SWIPEKB_MODEL_DATA"), oldPacks = qgetenv("SWIPEKB_LANGUAGE_PACKS"), oldFp = qgetenv("FLATPAK_ID");
@@ -575,8 +575,8 @@ private Q_SLOTS:
             QVERIFY2(m_controller->languageNote({QStringLiteral("org.kde.plasma.keyboard.fr/mobile-azerty")}).isEmpty(), locale);
         }
         // ...while a Latin one under the same kind of id does.
-        m_controller->setLayout(QStringLiteral("org.kde.plasma.keyboard.pl_PL/mobile-qwerty"));
-        m_editor->m_locale = QStringLiteral("pl_PL");
+        m_controller->setLayout(QStringLiteral("org.kde.plasma.keyboard.it_IT/mobile-qwerty"));
+        m_editor->m_locale = QStringLiteral("it_IT");
         Q_EMIT m_editor->localeChanged();
         QVERIFY(m_controller->languageNoteApplicable());
         // A supported language is never "unsupported".

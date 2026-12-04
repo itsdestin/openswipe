@@ -723,7 +723,7 @@ class TestNoNetwork(DaemonCase):
 # ---- Milestone M7: multilingual ---------------------------------------------------------------------------------
 
 # Steam's layout id for each (language, physical keys) the plugin's profiles use.
-STEAM_ID = {("en", "qwerty"): "qwerty", ("es", "qwerty"): "spanish", ("fr", "azerty"): "french", ("de", "qwertz"): "german"}
+STEAM_ID = {("en", "qwerty"): "qwerty", ("es", "qwerty"): "spanish", ("fr", "azerty"): "french", ("de", "qwertz"): "german", ("pl", "qwerty"): "polish"}
 
 
 def dataset_cases():
@@ -763,7 +763,7 @@ class TestMultilingual(DaemonCase):
     def layout_for(self, c, case):
         return c.call("layout", keys=case_keys(case), steam_layout=steam_id_for(case))
 
-    def test_candidates_match_the_real_plugins_guess_bar_for_en_es_fr_de(self):
+    def test_candidates_match_the_real_plugins_guess_bar_for_en_es_fr_de_pl(self):
         # The plugin's list (committed word + bar) for each authored swipe; compared ignoring case because the plugin
         # capitalises the first word of an empty field and the daemon leaves capitals to its caller.
         oracle = json.load(open(ORACLE_JSON))["cases"]
@@ -789,7 +789,7 @@ class TestMultilingual(DaemonCase):
             with_alt += any(x.get("alt") for x in got["candidates"])
             if words != want:
                 mismatches.append((case["id"], words, want))
-        self.assertEqual(seen_lang, {"en", "es", "fr", "de"})
+        self.assertEqual(seen_lang, {"en", "es", "fr", "de", "pl"})
         # WHY no minimum of "alt" entries: the swipe engine ranks both spellings of a shape (its / it's) itself, so the
         # other spelling is inserted only when it is not already among the shown guesses (test below).
         self.assertEqual(mismatches, [], "daemon candidates differ from the plugin's for the same swipes")

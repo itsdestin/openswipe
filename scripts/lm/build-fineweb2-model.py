@@ -209,7 +209,7 @@ def main():
                 pool.terminate()
                 break
         if a.tatoeba:
-            extra = tatoeba_stream(a.tatoeba, {"es": "spa", "fr": "fra", "de": "deu", "en": "eng"}[a.lang], ids, banned)
+            extra = tatoeba_stream(a.tatoeba, {"es": "spa", "fr": "fra", "de": "deu", "en": "eng", "pl": "pol"}[a.lang], ids, banned)
             for _ in range(a.tatoeba_weight):
                 extra.tofile(f)
     os.replace(stream + ".part", stream)
