@@ -11,4 +11,7 @@ Sources:
 - English also: words the Android (AOSP) LatinIME word list flags `offensive`, Apache-2.0.
 
 Changes: lower-cased, NFC, curly apostrophes made straight, and ordinary words removed so they can still
-be suggested: es asesinato, drogas, infierno, concha; fr folle; de nackt; en sexual.
+be suggested: es asesinato, drogas, infierno, concha; fr folle; de nackt; en sexual; pl jajko, jajco, cyc,
+  dmuchać, rzygać, syf, sraczka, duperele, pierdoła, pierdzieć, debil.
+- Polish also: words its contributor added (PR #35: kurewski, pierdolony, spierdalać, wypierdalać, zapierdalać),
+  CC0.

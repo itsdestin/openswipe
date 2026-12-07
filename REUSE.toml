@@ -34,11 +34,12 @@ precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Destin Moss <https://youcoded.ai>"
 SPDX-License-Identifier = "CC0-1.0"
 
-# Swear-word lists: LDNOOBW (CC BY 4.0); English also AOSP LatinIME's offensive flags (Apache-2.0).
+# Swear-word lists: LDNOOBW (CC BY 4.0); English also AOSP LatinIME's offensive flags (Apache-2.0). Polish also has
+# words added by its contributor (PR #35), given under CC0, which the CC BY 4.0 list can absorb.
 [[annotations]]
-path = ["packaging/blocked-words/de.txt", "packaging/blocked-words/es.txt", "packaging/blocked-words/fr.txt"]
+path = ["packaging/blocked-words/de.txt", "packaging/blocked-words/es.txt", "packaging/blocked-words/fr.txt", "packaging/blocked-words/pl.txt"]
 precedence = "override"
-SPDX-FileCopyrightText = ["Shutterstock and contributors (List of Dirty, Naughty, Obscene, and Otherwise Bad Words)", "2026 Destin Moss <https://youcoded.ai>"]
+SPDX-FileCopyrightText = ["Shutterstock and contributors (List of Dirty, Naughty, Obscene, and Otherwise Bad Words)", "2026 Destin Moss <https://youcoded.ai>", "2026 Kamil Maciąg (Polish additions)"]
 SPDX-License-Identifier = "CC-BY-4.0"
 
 [[annotations]]
@@ -46,12 +47,6 @@ path = "packaging/blocked-words/en.txt"
 precedence = "override"
 SPDX-FileCopyrightText = ["Shutterstock and contributors (List of Dirty, Naughty, Obscene, and Otherwise Bad Words)", "The Android Open Source Project", "2026 Destin Moss <https://youcoded.ai>"]
 SPDX-License-Identifier = "CC-BY-4.0 AND Apache-2.0"
-
-[[annotations]]
-path = "packaging/blocked-words/pl.txt"
-precedence = "override"
-SPDX-FileCopyrightText = "2026 OpenSwipe contributors"
-SPDX-License-Identifier = "CC0-1.0"
 
 # Copies of licence legal code that travel with the data they cover (Creative Commons dedicates its legal code to the
 # public domain).
