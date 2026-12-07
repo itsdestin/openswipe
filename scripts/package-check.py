@@ -197,7 +197,8 @@ def check(root):
     assert profile_probe.stat().st_mode & 0o111, 'Profile diagnostic utility must be executable'
     # WHY manifest presence is not pack verification; use the same pinned resolver as runtime.
     for locale, layout in [('en-US', 'qwerty'), ('en-GB', 'qwerty'), ('es-ES', 'qwerty'),
-                           ('es-MX', 'qwerty'), ('fr-FR', 'azerty'), ('de-DE', 'qwertz')]:
+                           ('es-MX', 'qwerty'), ('fr-FR', 'azerty'), ('de-DE', 'qwertz'),
+                           ('pl-PL', 'qwerty')]:
         query = subprocess.run([str(profile_probe), '--model-root', str(base), '--locale', locale,
                                 '--layout', layout, '--mode', 'Latin'], check=True, text=True, capture_output=True)
         capability = json.loads(query.stdout)

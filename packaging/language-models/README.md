@@ -2,8 +2,8 @@
 
 For English, Spanish, French, German and Polish the keyboard needs: a word-level trigram file (`<lang>.ngram`), a word list
 (`<lang>.vocab.tsv`) and a Tatoeba credit file (`<lang>-CONTRIBUTORS.txt`). They are **not stored in this repository**.
-They are published once as GitHub releases `language-files-2026-10-23-apostrophes` (en/es/fr/de) and
-`language-files-2026-12-03-pl` (pl), and every build downloads them
+They are published once as the GitHub release `language-files-2026-12-03-pl` (the en/es/fr/de files are byte for byte
+those of the earlier `language-files-2026-10-23-apostrophes`), and every build downloads them
 by SHA-256 (`language_files` and `multilingual_context_models` in `../assets.lock.json`). `scripts/fetch-assets.py`
 puts them in `assets/language-files/`, `scripts/dict/language_pack.py` copies them into `assets/language-packs/`, and the
 installer and packages ship that folder. A file that does not match its pin is refused at build time and again at run time.

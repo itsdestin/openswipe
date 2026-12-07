@@ -45,7 +45,7 @@ auto alternatives = engine.otherSpellings("its");    // {"it's"}
 
 | File | Needed? | Where to get it | Licence |
 |---|---|---|---|
-| Word list `en_swipe.combined`, `es.combined`, `fr.combined`, `de.combined`, `pl.combined` | yes | GitHub releases `language-files-2026-10-23-apostrophes` (en/es/fr/de) and `language-files-2026-12-03-pl` (pl) | ODC-By 1.0 and CC BY 2.0 France; English also Apache-2.0 (Android word list) |
+| Word list `en_swipe.combined`, `es.combined`, `fr.combined`, `de.combined`, `pl.combined` | yes | GitHub release `language-files-2026-12-03-pl` | ODC-By 1.0 and CC BY 2.0 France; English also Apache-2.0 (Android word list) |
 | N-gram file `LANG.ngram` and `LANG.vocab.tsv` | no | same release | ODC-By 1.0 and CC BY 2.0 France |
 | Neural next-word model `LANG.nwp.bin` | no | GitHub release `models-2026-10-23` | ODC-By 1.0 and CC BY 2.0 France |
 | Swipe model `swipe-model.bin` | no | same release | MIT (trained on FUTO's MIT swipe data plus synthetic swipes) |

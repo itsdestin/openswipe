@@ -20,7 +20,7 @@
   "tatoeba_license_notice_sha256": "32bbf7b725f098dd6c63a822684583dc7784b8a15ff929598ac10d7e13a6dce1",
   "language_files": {
     "release": "language-files-2026-12-03-pl",
-    "baseUrl": "https://github.com/Dragonk/openswipe/releases/download/language-files-2026-12-03-pl/",
+    "baseUrl": "https://github.com/itsdestin/openswipe/releases/download/language-files-2026-12-03-pl/",
     "odcTerms": {
       "path": "ODC-By-1.0.txt",
       "sha256": "b1c4de4bf91c95eec945ea7cbe0575fd52e7ee8fa430acb01d323d8214b1c482",
@@ -131,7 +131,7 @@
     }
   },
   "word_list_source": {
-    "url": "https://github.com/Dragonk/openswipe/releases/download/language-files-2026-12-03-pl/SHA256SUMS",
+    "url": "https://github.com/itsdestin/openswipe/releases/download/language-files-2026-12-03-pl/SHA256SUMS",
     "sha256": "5a5e165b95f4ef10361bb864cd03e00e7631316764b751b3bc2018452c4bd9da"
   },
   "trained_models": {

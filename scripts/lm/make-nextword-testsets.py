@@ -82,7 +82,7 @@ def main():
     ap.add_argument("outdir")
     ap.add_argument("--count", type=int, default=2000)
     a = ap.parse_args()
-    lang3 = {"es": "spa", "fr": "fra", "de": "deu", "en": "eng"}[a.lang]
+    lang3 = {"es": "spa", "fr": "fra", "de": "deu", "pl": "pol", "en": "eng"}[a.lang]
     out = Path(a.outdir)
     out.mkdir(parents=True, exist_ok=True)
     all_tatoeba = list(tatoeba(a.tatoeba, lang3))
