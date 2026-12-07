@@ -51,7 +51,7 @@ private slots:
         for (const auto &[w, f] : std::vector<std::pair<const char *, int>>{
                  {"hello", 200}, {"help", 180}, {"hell", 150}, {"world", 190}, {"word", 200}, {"would", 210}, {"the", 250},
                  {"then", 220}, {"there", 230}, {"see", 150}, {"se", 90}, {"caf\xC3\xA9", 100}, {"a", 240}, {"i", 245},
-                 {"quick", 150}, {"brown", 140}, {"fox", 120}, {"jumps", 100}})
+                 {"quick", 150}, {"brown", 140}, {"fox", 120}, {"jumps", 100}, {"\xC5\xBC\xC3\xB3\xC5\x82\xC4\x87", 110}})
             lex.add(w, f, layout);
         lex.finish();
     }
@@ -74,7 +74,18 @@ private slots:
         QCOMPARE(best(trace("see")), QString("see"));   // same key path as "se"; more frequent
         QCOMPARE(best(trace("see"), 1), QString("se"));
     }
-    void accentedWordIsMatchedOnItsBaseLetters() { QCOMPARE(best(trace("cafe")), QString("caf\xC3\xA9")); }
+    void accentedWordIsMatchedOnItsBaseLetters() {
+        QCOMPARE(best(trace("cafe")), QString("caf\xC3\xA9"));
+        QCOMPARE(best(trace("zolc")), QString::fromUtf8("\xC5\xBC\xC3\xB3\xC5\x82\xC4\x87"));
+        QCOMPARE(QString::fromStdString(lowerUtf8("\xC4\x84\xC4\x86\xC4\x98\xC5\x81\xC5\x83\xC3\x93\xC5\x9A\xC5\xB9\xC5\xBB")),
+                 QString::fromUtf8("\xC4\x85\xC4\x87\xC4\x99\xC5\x82\xC5\x84\xC3\xB3\xC5\x9B\xC5\xBA\xC5\xBC"));
+        for (const auto &[diacritic, base] : std::vector<std::pair<char32_t, char32_t>>{
+                 {U'ą', U'a'}, {U'Ą', U'a'}, {U'ć', U'c'}, {U'Ć', U'c'}, {U'ę', U'e'}, {U'Ę', U'e'},
+                 {U'ł', U'l'}, {U'Ł', U'l'}, {U'ń', U'n'}, {U'Ń', U'n'}, {U'ó', U'o'}, {U'Ó', U'o'},
+                 {U'ś', U's'}, {U'Ś', U's'}, {U'ź', U'z'}, {U'Ź', U'z'}, {U'ż', U'z'}, {U'Ż', U'z'}}) {
+            QCOMPARE(foldChar(diacritic), base);
+        }
+    }
     void singleTouchSelectsThatKeysWord() {
         QCOMPARE(best(trace("a")), QString("a"));
         QCOMPARE(best(trace("i")), QString("i"));

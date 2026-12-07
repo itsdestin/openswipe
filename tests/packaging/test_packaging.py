@@ -105,11 +105,12 @@ class Packaging(unittest.TestCase):
         # WHY: the n-gram files are fetched by checksum from the language-files release (see assets.lock.json).
         import json
         folder=ROOT/'packaging/language-models'
-        for language in ('es','fr','de'):
+        for language in ('es','fr','de','pl'):
             for name in (f'{language}.ngram',f'{language}.vocab.tsv',f'{language}-CONTRIBUTORS.txt'):
                 self.assertFalse((folder/name).exists(),name)
         lock=json.loads((ROOT/'packaging/assets.lock.json').read_text())
-        self.assertEqual(set(lock['multilingual_context_models']),{'en','es','fr','de'})
+        self.assertEqual(set(lock['multilingual_context_models']),{'en','es','fr','de','pl'})
+        # WHY strict: every build downloads these files; only the project's own releases may be pinned.
         self.assertTrue(lock['language_files']['baseUrl'].startswith('https://github.com/itsdestin/openswipe/releases/download/'))
 
     def test_package_descriptions_and_license_metadata_match_multilingual_payloads(self):
@@ -117,7 +118,7 @@ class Packaging(unittest.TestCase):
                (ROOT/'packaging/fedora/swipe-keyboard.spec').read_text(),
                (ROOT/'packaging/flatpak/org.itsdestin.SwipeKeyboard.desktop').read_text()]
         for text in texts:
-            for language in ('English','Spanish','French','German'):
+            for language in ('English','Spanish','French','German','Polish'):
                 self.assertIn(language,text)
             self.assertIn('suggestions',text)
             self.assertNotIn('English-only',text)
@@ -209,7 +210,7 @@ class Packaging(unittest.TestCase):
             module.mkdir(parents=True)
             for name in ('qmldir', 'SwipeCapture.qml', 'libswipekeyboard.so', 'libswipekeyboardplugin.so', 'libswipekb_engine.so'):
                 (module / name).write_text('fixture')
-            for name in ('dict/en_swipe.combined', 'language-packs/swipe-model.bin', 'language-packs/es.json', 'language-packs/fr.json', 'language-packs/de.json', 'licenses/NOTICE'):
+            for name in ('dict/en_swipe.combined', 'language-packs/swipe-model.bin', 'language-packs/es.json', 'language-packs/fr.json', 'language-packs/de.json', 'language-packs/pl.json', 'licenses/NOTICE'):
                 target = assets / name
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_text('fixture')
@@ -229,7 +230,7 @@ include("{ROOT}/cmake/Install.cmake")
             stage = p/'stage/usr'
             for name in ('bin/swipe-keyboard', 'share/applications/swipe-keyboard.desktop', 'share/swipe-keyboard/integration/setup.py', 'share/swipe-keyboard/integration/layout.py', 'share/swipe-keyboard/qml/SwipeKeyboard/libswipekb_engine.so', 'share/swipe-keyboard/language-packs/swipe-model.bin', 'share/swipe-keyboard/dict/en_swipe.combined', 'share/licenses/swipe-keyboard/LICENSE', 'share/licenses/swipe-keyboard/TATOEBA-CC-BY-2.0-FR.txt'):
                 self.assertTrue((stage/name).is_file(), name)
-            for language in ('es', 'fr', 'de'):
+            for language in ('es', 'fr', 'de', 'pl'):
                 self.assertTrue((stage/f'share/swipe-keyboard/language-packs/{language}.json').is_file())
             self.assertFalse((stage/'share/swipe-keyboard/eval').exists())
             self.assertFalse((stage/'share/swipe-keyboard/models').exists())

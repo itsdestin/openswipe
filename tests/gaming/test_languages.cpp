@@ -15,7 +15,7 @@ TEST(SteamLayouts, FourSupportedLayoutsMapToTheirLanguageAndPhysicalKeys)
 {
     // Steam's own ids (read from steamui sp.js): qwerty = English US, spanish, french = AZERTY, german = QWERTZ.
     struct { const char *id, *language, *physical; } want[] = {
-        {"qwerty", "en", "qwerty"}, {"spanish", "es", "qwerty"}, {"french", "fr", "azerty"}, {"german", "de", "qwertz"}};
+        {"qwerty", "en", "qwerty"}, {"spanish", "es", "qwerty"}, {"french", "fr", "azerty"}, {"german", "de", "qwertz"}, {"polish", "pl", "qwerty"}};
     for (const auto &w : want) {
         const auto c = mapSteamLayout(w.id);
         ASSERT_TRUE(c) << w.id;
@@ -29,7 +29,7 @@ TEST(SteamLayouts, EveryOtherLayoutIsUnsupportedSoTheLayerStaysOff)
     // CJK, Cyrillic, Greek and other-script layouts, and Latin layouts we have no pack for.
     for (const char *id : {"schinese", "tchinese", "tchinese_bopomofo", "tchinese_cangjie", "tchinese_quick", "japanese",
                            "japanese_kana", "korean", "russian", "bulgarian", "bulgarian_phonetic_traditional", "ukrainian",
-                           "greek", "vietnamese", "czech", "polish", "dvorak", "colemak", "qwerty_int", "turkish_f", "", "QWERTY",
+                           "greek", "vietnamese", "czech", "dvorak", "colemak", "qwerty_int", "turkish_f", "", "QWERTY",
                            "german ", "../etc", "french\n"})
         EXPECT_FALSE(mapSteamLayout(id)) << id;
 }
@@ -76,7 +76,7 @@ TEST(EnabledLocales, ASystemLanguageThatCannotSwipeGetsEnglishBesideItLikeTheFla
 {
     // Owner decision 2026-11-27: the launcher adds en_US only when the desktop keyboard starts; Gaming Mode mirrors it.
     EXPECT_EQ(effectiveLocales({}, "it_IT.UTF-8"), (QStringList{"it-IT", "en-US"}));
-    EXPECT_EQ(effectiveLocales({}, "pl_PL"), (QStringList{"pl-PL", "en-US"}));
+    EXPECT_EQ(effectiveLocales({}, "pl_PL"), (QStringList{"pl-PL"}));
     EXPECT_EQ(pickLocale(effectiveLocales({}, "it_IT.UTF-8"), "en"), QString("en-US"));
     // A saved choice is never touched, even one without English.
     EXPECT_EQ(effectiveLocales({"it-IT"}, "it_IT"), (QStringList{"it-IT"}));

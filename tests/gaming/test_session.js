@@ -532,13 +532,13 @@ test('the timings of the last answer are kept as numbers for diagnosis', async (
   assert.equal(JSON.stringify(r.sess.debug().lastMs), JSON.stringify({ wait: 3, engine: 40, send: 5 }));   // (compared as text: the page is another JS realm)
 });
 
-// ---- layouts (plan M7, layer half): Steam's own layout name decides, and only four layouts are served -----------
+// ---- layouts (plan M7, layer half): Steam's own layout name decides, and only five layouts are served -----------
 const AZERTY = ['azertyuiop', 'qsdfghjklm', 'wxcvbn'];
 const QWERTZ = ['qwertzuiop', 'asdfghjkl', 'yxcvbnm'];
 const CYRILLIC = ['йцукенгшщзх', 'фывапролджэ', 'ячсмитьбю'];
 
 test('the layout name Steam draws on its key grid (Layout_<name>) travels with every stroke', async () => {
-  for (const [name, rows, word] of [['qwerty', undefined, 'hello'], ['french', AZERTY, 'bonjour'], ['german', QWERTZ, 'hallo'], ['spanish', undefined, 'hola']]) {
+  for (const [name, rows, word] of [['qwerty', undefined, 'hello'], ['french', AZERTY, 'bonjour'], ['german', QWERTZ, 'hallo'], ['spanish', undefined, 'hola'], ['polish', undefined, 'kot']]) {
     const r = setup({ layoutName: name, rows }, 'text'); await settle();
     await swipe(r, [...word]); await settle();
     assert.equal(r.calls.length, 1, name + ': the stroke was sent');

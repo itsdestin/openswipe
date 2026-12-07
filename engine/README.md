@@ -2,7 +2,7 @@
 
 The library behind the OpenSwipe: swipe recognition, word completion, spelling alternatives, next-word suggestions and learning. It is plain C++20, MIT-licensed, and has no keyboard or Plasma dependency. The only external requirement is **Qt 6 Core (6.8 or newer)**, used for Unicode handling (Qt Core is LGPL-3.0 and is linked dynamically). Everything runs on the device; the library never touches the network.
 
-Languages: English, Spanish, French, German. Any key layout works, because you hand it the key rectangles.
+Languages: English, Spanish, French, German, Polish. Any key layout works, because you hand it the key rectangles.
 
 ## What goes in, what comes out
 
@@ -14,7 +14,7 @@ using namespace swipekb;
 
 LanguageEngine engine;
 LanguageEngineSetup setup;
-setup.language   = "en";                 // "en", "es", "fr" or "de"
+setup.language   = "en";                 // "en", "es", "fr", "de" or "pl"
 setup.dictionary = "en_swipe.combined";  // required: the language's word list
 setup.ngram      = "en.ngram";           // optional: sentence prior; "" = word frequency only
 setup.swipeModel = "swipe-model.bin";    // optional: neural swipe model; "" = geometry only
@@ -45,7 +45,7 @@ auto alternatives = engine.otherSpellings("its");    // {"it's"}
 
 | File | Needed? | Where to get it | Licence |
 |---|---|---|---|
-| Word list `en_swipe.combined`, `es.combined`, `fr.combined`, `de.combined` | yes | GitHub release `language-files-2026-10-23-apostrophes` | ODC-By 1.0 and CC BY 2.0 France; English also Apache-2.0 (Android word list) |
+| Word list `en_swipe.combined`, `es.combined`, `fr.combined`, `de.combined`, `pl.combined` | yes | GitHub release `language-files-2026-12-03-pl` | ODC-By 1.0 and CC BY 2.0 France; English also Apache-2.0 (Android word list) |
 | N-gram file `LANG.ngram` and `LANG.vocab.tsv` | no | same release | ODC-By 1.0 and CC BY 2.0 France |
 | Neural next-word model `LANG.nwp.bin` | no | GitHub release `models-2026-10-23` | ODC-By 1.0 and CC BY 2.0 France |
 | Swipe model `swipe-model.bin` | no | same release | MIT (trained on FUTO's MIT swipe data plus synthetic swipes) |

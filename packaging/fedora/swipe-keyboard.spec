@@ -5,7 +5,7 @@
 Name: swipe-keyboard
 Version: 0.6.2
 Release: 1%{?dist}
-Summary: English, Spanish, French and German swipe typing, completions and next-word suggestions for Plasma Keyboard
+Summary: English, Spanish, French, German and Polish swipe typing, completions and next-word suggestions for Plasma Keyboard
 # WHY these licences (owner decision 2026-10-23: MIT where possible; each data file keeps its own, see REUSE.toml):
 # engine, tools, launcher MIT; the keyboard add-on layers that plug into GPL code (Qt Virtual Keyboard plugin, Plasma 6.9
 # front end) GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL; AOSP word list Apache-2.0; FineWeb text
@@ -38,7 +38,7 @@ Requires: kf6-kirigami
 # RPM generates the other Qt/KF/libstdc++ ABI dependencies automatically from installed ELF.
 
 %description
-English (US/UK), Spanish, French and German swipe typing, current-word completions,
+English (US/UK), Spanish, French, German and Polish swipe typing, current-word completions,
 and next-word suggestions for Plasma Keyboard, with its own open swipe engine. Spanish
 Spain and Mexico share one next-word model; the next-word models (built from open web text
 and Tatoeba sentences) are compact, general baselines, not region-specific Spanish training or a Gboard

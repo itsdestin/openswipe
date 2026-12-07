@@ -37,7 +37,7 @@
 namespace swipekb {
 
 struct LanguageEngineSetup {
-    std::string language = "en";   // "en", "es", "fr", "de"; German keeps the dictionary's capitals (nouns)
+    std::string language = "en";   // "en", "es", "fr", "de", "pl"; German keeps the dictionary's capitals (nouns)
     std::string dictionary;        // the language's verified `.combined` word list (required)
     std::string ngram;             // optional n-gram pack ("SWKBNG2"): sentence prior for swipes; "" = word frequency
     std::string swipeModel;        // optional swipe network file ("SKNN"); "" or unusable = geometry only

@@ -72,7 +72,7 @@ def check_multilingual_context_assets(base, lock):
     for key in ('odcTerms', 'notice'):
         entry = shared[key]
         assert hashlib.sha256((packs/entry['path']).read_bytes()).hexdigest() == entry['sha256'], f'Corrupt {entry["path"]}'
-    for language in ('en', 'es', 'fr', 'de'):
+    for language in ('en', 'es', 'fr', 'de', 'pl'):
         pin = models.get(language)
         assert isinstance(pin, dict), f'Missing {language} model pin'
         for name, hash_key, size_key in ((f'{language}.ngram', 'modelSha256', 'modelBytes'),
@@ -155,7 +155,7 @@ def check(root):
     # Plasma 6.9's front end (frontend-plasma69) and its package generator.
     required += ['integration/plasma69.py', 'qml/SwipeKeyboard69/qmldir', 'qml/SwipeKeyboard69/libswipekeyboard69.so',
                  'qml/SwipeKeyboard69/libswipekeyboard69plugin.so']
-    required += [f'language-packs/{language}.json' for language in ('es', 'fr', 'de')]
+    required += [f'language-packs/{language}.json' for language in ('es', 'fr', 'de', 'pl')]
     for name in required:
         assert (base/name).is_file() and (base/name).stat().st_size, f'Missing/empty {name}'
     # Automatic updates (plan 2026-10-23): updater, key, the timer and the packaged link that switches it on.
@@ -197,7 +197,8 @@ def check(root):
     assert profile_probe.stat().st_mode & 0o111, 'Profile diagnostic utility must be executable'
     # WHY manifest presence is not pack verification; use the same pinned resolver as runtime.
     for locale, layout in [('en-US', 'qwerty'), ('en-GB', 'qwerty'), ('es-ES', 'qwerty'),
-                           ('es-MX', 'qwerty'), ('fr-FR', 'azerty'), ('de-DE', 'qwertz')]:
+                           ('es-MX', 'qwerty'), ('fr-FR', 'azerty'), ('de-DE', 'qwertz'),
+                           ('pl-PL', 'qwerty')]:
         query = subprocess.run([str(profile_probe), '--model-root', str(base), '--locale', locale,
                                 '--layout', layout, '--mode', 'Latin'], check=True, text=True, capture_output=True)
         capability = json.loads(query.stdout)

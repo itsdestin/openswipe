@@ -1,6 +1,6 @@
-# Capital letters (English, Spanish, French)
+# Capital letters (English, Spanish, French, Polish)
 
-`LANG.tsv` (en, es, fr): the words the keyboard shows with a capital letter: "I", "I'm", "Monday", "Paris",
+`LANG.tsv` (en, es, fr, pl): the words the keyboard shows with a capital letter: "I", "I'm", "Monday", "Paris",
 "Madrid", "iPhone", "NASA". Every other word is shown in lower case; Shift and the start of a sentence still
 capitalise as usual. German has no list: its dictionary keeps noun capitals itself.
 
@@ -9,8 +9,8 @@ Mode (`swipekb::Capitals`, loaded by `capitalsFor` in `plugin/languagetextrules.
 
 ## How the lists are made
 
-`scripts/lm/capitals.py`, from the same open web text as the word lists (FineWeb for English, FineWeb-2 for Spanish
-and French; the first ~100 million words of each). A word is listed only when both hold:
+`scripts/lm/capitals.py`, from the same open web text as the word lists (FineWeb for English, FineWeb-2 for Spanish,
+French and Polish; the first ~100 million words of each). A word is listed only when both hold:
 
 1. Inside sentences (never the first word, where everything is capitalised), it is written with a capital at least
    90% of the time, seen at least 50 times.

@@ -1,0 +1,64 @@
+# word<TAB>strength<TAB>tag<TAB>note   (CC0, see README.md; strength 1-150 like the others; tag is - or swear)
+zw	140	-	zaraz wracam
+jj	130	-	już jestem
+nwm	145	-	nie wiem
+cb	120	-	ciebie
+tb	115	-	tobie
+kc	130	-	kocham cię
+spoko	150	-	spokojnie
+siema	145	-	cześć
+siemka	130	-	cześć
+elo	130	-	cześć
+hejka	130	-	cześć
+nara	135	-	na razie
+narazie	125	-	na razie
+dzięki	145	-	dziękuję
+dzk	125	-	dzięki
+pls	130	-	proszę
+plz	115	-	proszę
+omg	135	-	o mój Boże
+ok	150	-	dobrze
+oki	135	-	dobrze
+spox	115	-	spoko
+git	135	-	dobrze
+wgl	140	-	w ogóle
+tzn	140	-	to znaczy
+np	145	-	na przykład
+itd	145	-	i tak dalej
+itp	140	-	i tym podobne
+btw	130	-	przy okazji
+imo	125	-	moim zdaniem
+wtf	130	swear	what the fuck
+jp	115	swear	kurwa / jebać
+jprdl	120	swear	ja pierdolę
+kwa	110	swear	kurwa
+kurde	135	-	kurczę
+kurczę	140	-	przekleństwo łagodne
+czesc	130	-	cześć
+cześć	150	-	powitanie
+hej	150	-	powitanie
+dobra	140	-	dobrze
+super	145	-	świetnie
+fajnie	140	-	dobrze
+jasne	140	-	oczywiście
+pewnie	140	-	oczywiście
+raczej	135	-	prawdopodobnie
+chyba	140	-	być może
+serio	135	-	poważnie
+naprawdę	140	-	rzeczywiście
+zawsze	135	-	stale
+nigdy	135	-	ani razu
+może	145	-	ewentualnie
+wiem	145	-	wiedzieć
+mam	150	-	mieć
+jest	150	-	być
+są	145	-	być
+będzie	145	-	być
+dobrze	145	-	ok
+źle	135	-	niedobrze
+już	145	-	teraz
+zaraz	140	-	wkrótce
+potem	140	-	później
+dzisiaj	140	-	dziś
+jutro	140	-	następny dzień
+wczoraj	135	-	poprzedni dzień

@@ -33,7 +33,7 @@ function swipekbSession(w, L, opts) {
   var BUF_MAX = 400;
   // WHY a fixed list here: these are the layouts the engine daemon can serve (gaming/daemon/languages.cpp mapSteamLayout, Steam's own
   // layout names). Anything else (Cyrillic, Chinese/Japanese/Korean, Dvorak, other Latin layouts) keeps this whole layer off.
-  var SERVED = { qwerty: 1, spanish: 1, french: 1, german: 1 };
+  var SERVED = { qwerty: 1, spanish: 1, french: 1, german: 1, polish: 1 };
   var LAYOUT_CLASS = /^Layout_([a-z0-9_]+)$/;   // M6/M7 VM finding: Steam gives its key grid (role=grid) the class "Layout_<name>"
   var lastLayout = null;           // the layout name seen at the last look; a change makes the memory uncertain
   var warmedFor = null;            // the layout the engine was last asked to get ready for, in this keyboard opening

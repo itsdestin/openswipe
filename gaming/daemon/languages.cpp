@@ -21,6 +21,7 @@ std::optional<ProfileChoice> mapSteamLayout(const std::string &id)
     if (id == "spanish") return ProfileChoice{"es", "qwerty"};
     if (id == "french") return ProfileChoice{"fr", "azerty"};
     if (id == "german") return ProfileChoice{"de", "qwertz"};
+    if (id == "polish") return ProfileChoice{"pl", "qwerty"};
     return std::nullopt;
 }
 
@@ -66,7 +67,7 @@ QStringList effectiveLocales(const QStringList &enabled, const QString &systemLo
     // "<system language>,en_US" into the keyboard's settings, but only when the Desktop keyboard starts. Someone who only ever
     // uses Gaming Mode would otherwise get no swiping at all, silently. The daemon runs inside the same Flatpak, so it applies
     // the same decision in memory (nothing is written): a system language that cannot swipe gets English beside it.
-    static const QStringList swipeLanguages{"en", "es", "fr", "de"};
+    static const QStringList swipeLanguages{"en", "es", "fr", "de", "pl"};
     if (!swipeLanguages.contains(tag.section('-', 0, 0))) return QStringList{tag, QStringLiteral("en-US")};
     return QStringList{tag};
 }

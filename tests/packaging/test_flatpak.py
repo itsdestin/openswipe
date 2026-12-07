@@ -271,13 +271,14 @@ class FlatpakContractTests(unittest.TestCase):
         self.assertEqual(run({'LANG': 'nl_NL.UTF-8'}), (True, '[General]\nenabledLocales=nl_NL,en_US\n', ['plasmakeyboardrc']))
         self.assertEqual(run({'LC_ALL': 'ja_JP.UTF-8', 'LANG': 'nl_NL.UTF-8'})[1], '[General]\nenabledLocales=ja_JP,en_US\n')
         for swipes in ({'LANG': 'en_GB.UTF-8'}, {'LANG': 'es_MX'}, {'LANG': 'fr_CA.UTF-8'}, {'LANG': 'de_AT@euro'},
+                       {'LANG': 'pl_PL.UTF-8'}, {'LANG': 'en_US.UTF-8', 'LANGUAGE': 'pl:en'},
                        {'LANG': 'C.UTF-8'}, {'LANG': 'POSIX'}, {}, {'LANG': 'garbage!'}):
             self.assertEqual(run(swipes), (False, None, []), swipes)   # C/POSIX/unset count as en_US
         # Qt's LANGUAGE rule: the display language beats the region when it contradicts it
         text = lambda env: run(env)[1]
         self.assertEqual(text({'LANG': 'en_US.UTF-8', 'LANGUAGE': 'it'}), '[General]\nenabledLocales=it_IT,en_US\n')
         self.assertEqual(text({'LANG': 'it_IT.UTF-8', 'LANGUAGE': 'it'}), '[General]\nenabledLocales=it_IT,en_US\n')
-        self.assertEqual(text({'LANG': 'en_US.UTF-8', 'LANGUAGE': 'pl:en'}), '[General]\nenabledLocales=pl_PL,en_US\n')
+        self.assertEqual(text({'LANG': 'en_US.UTF-8', 'LANGUAGE': 'pt:en'}), '[General]\nenabledLocales=pt_PT,en_US\n')
         self.assertIsNone(text({'LANG': 'en_US.UTF-8', 'LANGUAGE': 'en_GB'}))
         self.assertIsNone(text({'LANG': 'C', 'LANGUAGE': 'it'}), 'C stops before LANGUAGE is looked at')
         self.assertIsNone(text({'LANG': 'en_US.UTF-8', 'LANGUAGE': 'en:it'}), 'only the first LANGUAGE entry counts')
@@ -414,7 +415,7 @@ class FlatpakContractTests(unittest.TestCase):
         self.assertIn('NoDisplay=true', desktop)
         self.assertIn('Exec=swipe-keyboard-flatpak', desktop)
         self.assertIn('\nName=OpenSwipe (Flatpak)\n', desktop)  # WHY: told apart from the regular package's entry in System Settings (issue #27)
-        self.assertIn('Comment=English, Spanish, French and German swipe typing, completions and next-word suggestions;', desktop)
+        self.assertIn('Comment=English, Spanish, French, German and Polish swipe typing, completions and next-word suggestions;', desktop)
         self.assertNotIn('English-only', desktop)
         self.assertNotIn('Desktop build candidate', desktop)
         self.assertNotIn('--enable', desktop)

@@ -85,7 +85,7 @@ def main():
                 pool.terminate()
                 break
     if a.tatoeba:
-        extra = fw2.tatoeba_stream(a.tatoeba, {"es": "spa", "fr": "fra", "de": "deu", "en": "eng"}[a.lang], ids, banned)
+        extra = fw2.tatoeba_stream(a.tatoeba, {"es": "spa", "fr": "fra", "de": "deu", "pl": "pol", "en": "eng"}[a.lang], ids, banned)
         arr = np.frombuffer(extra, dtype=np.uint32).astype("<u2")
         for _ in range(a.tatoeba_weight):
             arr.tofile(out)

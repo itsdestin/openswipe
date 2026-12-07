@@ -33,13 +33,13 @@ ROWS = {'qwerty': ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'],
 # Pixel size of one key unit, copied from the real English canvas (422 x 170.3 px, 10 x 3 keys)
 # so the bench sees the same aspect ratio the real swipes had.
 UX, VY = 42.2, 170.3125 / 3
-LAYOUT_OF = {'en': 'qwerty', 'es': 'qwerty', 'fr': 'azerty', 'de': 'qwertz'}
-LOCALE_OF = {'en': 'en-US', 'es': 'es-ES', 'fr': 'fr-FR', 'de': 'de-DE'}
-DICT_OF = {'es': 'es.combined', 'fr': 'fr.combined', 'de': 'de.combined'}
+LAYOUT_OF = {'en': 'qwerty', 'es': 'qwerty', 'fr': 'azerty', 'de': 'qwertz', 'pl': 'qwerty'}
+LOCALE_OF = {'en': 'en-US', 'es': 'es-ES', 'fr': 'fr-FR', 'de': 'de-DE', 'pl': 'pl-PL'}
+DICT_OF = {'es': 'es.combined', 'fr': 'fr.combined', 'de': 'de.combined', 'pl': 'pl.combined'}
 PACKS = '/usr/share/swipe-keyboard/language-packs'
 # Same trace rules as make-seeds.py: the finger passes over the BASE key of an accented
 # letter (popup is a long-press, not a swipe target); apostrophes are never swiped.
-BASE = {'œ': 'o', 'ß': 's', 'æ': 'a'}
+BASE = {'œ': 'o', 'ß': 's', 'æ': 'a', 'ł': 'l'}  # WHY ł: it has no Unicode decomposition to l
 
 
 def key_centres(lang):

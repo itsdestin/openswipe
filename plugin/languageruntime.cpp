@@ -16,7 +16,7 @@ QString languageModelRoot(const QString &locale, const QString &baseDir)
 bool localeCanSwipe(const QString &locale, const QString &baseDir)
 {
     const auto language = canonicalLocale(locale).section('-', 0, 0);
-    if (!QStringList{"en", "es", "fr", "de"}.contains(language)) return false;
+    if (!QStringList{"en", "es", "fr", "de", "pl"}.contains(language)) return false;
     const QString layout = language == "fr" ? QStringLiteral("azerty") : language == "de" ? QStringLiteral("qwertz") : QStringLiteral("qwerty");
     return resolveProfile(locale, layout, QStringLiteral("Latin"), languageModelRoot(locale, baseDir), 0).capabilities.swipe;
 }

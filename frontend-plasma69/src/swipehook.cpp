@@ -284,7 +284,7 @@ void KeyboardAttachment::decorate()
             }
         }
     }
-    // WHY a note-only layer on other layouts (issue #27): in a language we did not generate (Italian, Polish...) swiping
+    // WHY a note-only layer on other layouts (issue #27): in a language we did not generate (Italian, Dutch...) swiping
     // used to fail silently. The layer there has no suggestion row and touches no typing; it only explains, after a clear
     // swipe, and only where the controller says the language is "unsupported" (not Russian, Greek..., which stay stock).
     // WHY explicit about the alphabet: only a Latin-script language gets the layer. Russian, Greek... stay exactly KDE's

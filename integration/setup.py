@@ -135,15 +135,15 @@ def atomic_json(path, value):
     os.replace(temporary, path)
 
 
-# WHY (issue #27): swiping only works in English, Spanish, French and German. A person whose keyboard is set to another
+# WHY (issue #27): swiping only works in English, Spanish, French, German and Polish. A person whose keyboard is set to another
 # language (e.g. Italian) got a keyboard where a swipe silently typed one stray letter, and "check" said all was well.
 # These helpers only READ the keyboard's own settings file and the environment to say so in plain words; they never write.
-SWIPE_LANGUAGES = ('en', 'es', 'fr', 'de')
-SWIPE_LANGUAGE_NAMES = 'English, Spanish, French and German'
+SWIPE_LANGUAGES = ('en', 'es', 'fr', 'de', 'pl')
+SWIPE_LANGUAGE_NAMES = 'English, Spanish, French, German and Polish'
 
 
 def locale_can_swipe(name):
-    """True for en/es/fr/de in any region or spelling (it_IT.UTF-8, de_AT@euro, fr-CA); C/POSIX count as en_US."""
+    """True for en/es/fr/de/pl in any region or spelling (it_IT.UTF-8, de_AT@euro, fr-CA); C/POSIX count as en_US."""
     base = re.split(r'[_\-.@]', str(name).strip(), maxsplit=1)[0].lower()
     return base in ('c', 'posix') or base in SWIPE_LANGUAGES
 
@@ -878,7 +878,7 @@ def confirm_activation(controller, assume_yes=False, always_available=False):
     print(
           'You may notice different swipe suggestions and whole-word Backspace behavior.\n'
           'The native package uses your existing system backend; it does not replace Qt, Plasma or Maliit.\n'
-          'With verified language packs, current-word completions and next-word suggestions are available for English, Spanish, French and German.\n'
+          'With verified language packs, current-word completions and next-word suggestions are available for English, Spanish, French, German and Polish.\n'
           'On stock Plasma, next-word prediction uses only words this keyboard confirmed in the current field; the backend does not expose every raw application completion preference. Sensitive and restricted fields remain blocked.\n'
           'Run swipe-keyboard disable before removal to restore settings still owned by setup; '
           'legacy records without raw provenance may need an explicit manual choice.')

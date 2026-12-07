@@ -34,7 +34,8 @@
       "enum": [
         "es",
         "fr",
-        "de"
+        "de",
+        "pl"
       ]
     },
     "compatibility": {

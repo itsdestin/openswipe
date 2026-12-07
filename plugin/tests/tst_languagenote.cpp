@@ -55,11 +55,11 @@ private slots:
         const auto yes = [](const QString &) { return true; };
         const auto no = [](const QString &) { return false; };
         const QString globe = swipekb::unsupportedLanguageNote(itAndFr, yes, false);
-        QVERIFY2(globe.contains("Swipe works in English, Spanish, French and German."), qPrintable(globe));
+        QVERIFY2(globe.contains("Swipe works in English, Spanish, French, German and Polish."), qPrintable(globe));
         QVERIFY(globe.contains(QString::fromUtf8("\xF0\x9F\x8C\x90")));
         QCOMPARE(swipekb::unsupportedLanguageNote(itAndFr, yes, true), globe);   // same in a Flatpak
         // Regional spellings count; Italian alone does not.
-        QVERIFY(swipekb::unsupportedLanguageNote({"pl_PL", "de_DE"}, yes, false).contains("Tap"));
+        QVERIFY(swipekb::unsupportedLanguageNote({"ro_RO", "de_DE"}, yes, false).contains("Tap"));
         const QString desktop = swipekb::unsupportedLanguageNote(itOnly, yes, false);
         QVERIFY2(desktop.contains("System Settings"), qPrintable(desktop));
         const QString flatpak = swipekb::unsupportedLanguageNote(itOnly, yes, true);

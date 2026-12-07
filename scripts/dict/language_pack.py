@@ -4,7 +4,7 @@
 #
 # SPDX-License-Identifier: MIT
 
-"""Generate the selectable es/fr/de packs (and English's next-word files) from the checksum-pinned language files.
+"""Generate the selectable es/fr/de/pl packs (and English's next-word files) from the checksum-pinned language files.
 
 Data only: no package code, network, tokenizer, personal words or model training. The swipe dictionaries, n-gram
 models, word lists and licence texts come from the pinned GitHub release in assets.lock.json (downloaded by
@@ -32,6 +32,7 @@ ALPHABETS = {
     'es': 'abcdefghijklmnopqrstuvwxyzáéíóúüñ',
     'fr': 'abcdefghijklmnopqrstuvwxyzàâéèêëîïôùûüÿçœæ',
     'de': 'abcdefghijklmnopqrstuvwxyzäöüß',
+    'pl': 'abcdefghijklmnopqrstuvwxyząćęłńóśźż',
 }
 
 

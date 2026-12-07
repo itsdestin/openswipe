@@ -75,7 +75,7 @@ cp -r "$ROOT/build/qml" "$DEST/.qml.new"
 cp -r "$ROOT/assets/dict" "$DEST/.dict.new"
 # The n-gram model is optional: copied when built; when it isn't, any older copy is removed so the installed
 # model always matches the installed dictionary (a stale one would still load and rank with old word lists).
-# WHY language-packs carries every language's next-word files too (en/es/fr/de .ngram + .vocab.tsv + credits) and the
+# WHY language-packs carries every language's next-word files too (en/es/fr/de/pl .ngram + .vocab.tsv + credits) and the
 # shared swipe model: fetch-assets.sh downloaded them by checksum. English swipes without next-word suggestions if
 # its files are absent.
 cp -r "$ROOT/assets/language-packs" "$DEST/.language-packs.new"

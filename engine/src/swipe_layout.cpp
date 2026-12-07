@@ -35,21 +35,37 @@ std::u32string decodeUtf8(std::string_view s) {
     return out;
 }
 
-char32_t foldChar(char32_t c) {
+static char32_t lowerChar(char32_t c) {
     if (c >= 'A' && c <= 'Z') return c + 32;
     if (c < 0x80) return c;
     // Latin-1 upper case -> lower case (U+00C0..U+00DE except the multiplication sign).
-    if (c >= 0xC0 && c <= 0xDE && c != 0xD7) c += 32;
+    if (c >= 0xC0 && c <= 0xDE && c != 0xD7) return c + 32;
+    // Polish Latin Extended-A upper case -> lower case (Ą, Ć, Ę, Ł, Ń, Ś, Ź, Ż).
     switch (c) {
-    case 0xE0: case 0xE1: case 0xE2: case 0xE3: case 0xE4: case 0xE5: case 0xE6: return 'a';
-    case 0xE7: return 'c';
-    case 0xE8: case 0xE9: case 0xEA: case 0xEB: return 'e';
+    case 0x104: case 0x106: case 0x118: case 0x141:
+    case 0x143: case 0x15A: case 0x179: case 0x17B:
+        return c + 1;
+    default:
+        return c;
+    }
+}
+
+char32_t foldChar(char32_t c) {
+    c = lowerChar(c);
+    if (c < 0x80) return c;
+    switch (c) {
+    case 0xE0: case 0xE1: case 0xE2: case 0xE3: case 0xE4: case 0xE5: case 0xE6: case 0x105: return 'a';
+    case 0xE7: case 0x107: return 'c';
+    case 0xE8: case 0xE9: case 0xEA: case 0xEB: case 0x119: return 'e';
     case 0xEC: case 0xED: case 0xEE: case 0xEF: return 'i';
-    case 0xF1: return 'n';
+    case 0x142: return 'l';
+    case 0xF1: case 0x144: return 'n';
     case 0xF2: case 0xF3: case 0xF4: case 0xF5: case 0xF6: case 0xF8: case 0x153: return 'o';
+    case 0x15B: return 's';
     case 0xF9: case 0xFA: case 0xFB: case 0xFC: return 'u';
     case 0xFD: case 0xFF: return 'y';
     case 0xDF: return 's';
+    case 0x17A: case 0x17C: return 'z';
     default: return c;
     }
 }
@@ -57,8 +73,7 @@ char32_t foldChar(char32_t c) {
 std::string lowerUtf8(std::string_view s) {
     std::string out;
     for (char32_t c : decodeUtf8(s)) {
-        if (c >= 'A' && c <= 'Z') c += 32;
-        else if (c >= 0xC0 && c <= 0xDE && c != 0xD7) c += 32;
+        c = lowerChar(c);
         if (c < 0x80) out.push_back(char(c));
         else if (c < 0x800) { out.push_back(char(0xC0 | (c >> 6))); out.push_back(char(0x80 | (c & 0x3f))); }
         else if (c < 0x10000) { out.push_back(char(0xE0 | (c >> 12))); out.push_back(char(0x80 | ((c >> 6) & 0x3f))); out.push_back(char(0x80 | (c & 0x3f))); }
@@ -109,7 +124,7 @@ bool SwipeLayout::loadTsv(const std::string &path) {
 int SwipeLayout::keyOf(char32_t c) const {
     auto at = [&](char32_t x) { return x < byCodepoint_.size() ? byCodepoint_[x] : -1; };
     // Exact label first (a layout with its own n-tilde key keeps it), then the folded base letter.
-    char32_t lower = c >= 'A' && c <= 'Z' ? c + 32 : (c >= 0xC0 && c <= 0xDE && c != 0xD7 ? c + 32 : c);
+    char32_t lower = lowerChar(c);
     if (int k = at(lower); k >= 0) return k;
     return at(foldChar(c));
 }

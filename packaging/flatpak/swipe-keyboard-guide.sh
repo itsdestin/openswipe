@@ -14,7 +14,7 @@ This is the Flatpak version of OpenSwipe. It needs no "enable" or "disable" comm
 To use it:  System Settings -> Keyboard -> Virtual Keyboard, choose "OpenSwipe (Flatpak)", then Apply.
 To stop:    choose another keyboard in the same place.
 Languages:  flatpak run --command=kcmshell6 org.itsdestin.SwipeKeyboard kcm_plasmakeyboard
-            (swiping works in English, Spanish, French and German; the globe key switches language)
+            (swiping works in English, Spanish, French, German and Polish; the globe key switches language)
 TEXT
 # enable/disable belong to the regular package: exit non-zero so a script or a person notices nothing was done
 case "${1:-}" in

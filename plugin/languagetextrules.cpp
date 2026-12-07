@@ -29,7 +29,8 @@ char32_t popupBase(char32_t c,const QString &language)
     // WHY declared tables, not a global accent remover: ñ is a separate Spanish physical key.
     const QStringList groups=language=="es" ? QStringList{"aá","eé","ií","oó","uúü"} :
         language=="fr" ? QStringList{"aàâæ","eéèêë","iîï","oôœ","uùûü","yÿ","cç"} :
-        language=="de" ? QStringList{"aä","oö","uü","sß"} : QStringList{};
+        language=="de" ? QStringList{"aä","oö","uü","sß"} :
+        language=="pl" ? QStringList{"aą","cć","eę","lł","nń","oó","sś","zźż"} : QStringList{};
     for (const auto &group:groups) if (group.contains(symbol)) return group.front().unicode();
     return c;
 }
@@ -39,6 +40,7 @@ QString languageAlphabet(const QString &language)
     if (language=="es") return latin+"áéíóúüñ";
     if (language=="fr") return latin+"àâéèêëîïôùûüÿçœæ";
     if (language=="de") return latin+"äöüß";
+    if (language=="pl") return latin+"ąćęłńóśźż";
     return latin;
 }
 QStringList textContextWords(const QString &text,int maxWords)
@@ -86,7 +88,7 @@ std::vector<TextingWord> parseTextingWords(const QByteArray &tsv,const QString &
 }
 std::vector<TextingWord> textingWords(const QString &language)
 {
-    static const QSet<QString> supported{QStringLiteral("en"),QStringLiteral("es"),QStringLiteral("fr"),QStringLiteral("de")};
+    static const QSet<QString> supported{QStringLiteral("en"),QStringLiteral("es"),QStringLiteral("fr"),QStringLiteral("de"),QStringLiteral("pl")};
     if (!supported.contains(language)) return {};
     const QString override=qEnvironmentVariable("SWIPEKB_TEXTING_WORDS");
     // WHY not cached when overridden: tests change the folder between cases; the built-in lists are tiny anyway.
@@ -103,7 +105,7 @@ std::vector<std::pair<std::string,int>> textingWordPairs(const QString &language
 }
 QByteArray capitalsList(const QString &language)
 {
-    if (language!=QLatin1String("en") && language!=QLatin1String("es") && language!=QLatin1String("fr")) return {};
+    if (language!=QLatin1String("en") && language!=QLatin1String("es") && language!=QLatin1String("fr") && language!=QLatin1String("pl")) return {};
     QFile f(QStringLiteral(":/swipekb/capitals/%1.tsv").arg(language));
     return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray();
 }

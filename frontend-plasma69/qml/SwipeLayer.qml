@@ -173,7 +173,7 @@ Item {
 
     // ---- taps: tell the controller about each press (before KDE types it) and each finished key (after) ----------
 
-    // Note-only mode (issue #27): the layer sits on a layout of a language that cannot swipe (Italian, Polish...), where
+    // Note-only mode (issue #27): the layer sits on a layout of a language that cannot swipe (Italian, Dutch...), where
     // KDE keeps full control of typing. Only the "can't swipe here" watcher runs: no key hooks, no Space slide, no swipe.
     property bool noteOnly: false
     property var hooked: []
@@ -230,7 +230,7 @@ Item {
     }
 
     // ---- Issue #27: say why swiping does nothing when the language cannot swipe ------------------------------------
-    // WHY: in a language OpenSwipe has no swipe support for (Italian, Polish...) a swipe used to fail silently: KDE typed
+    // WHY: in a language OpenSwipe has no swipe support for (Italian, Dutch...) a swipe used to fail silently: KDE typed
     // only the letter under the lifted finger and the person thought the keyboard was broken. A note appears ONLY after a
     // clear swipe, never for people who tap. Same rule and wording as the Qt Virtual Keyboard front end.
     // "Clear swipe" = 3 different letter keys AND travel of more than one key width from where the finger landed (a finger

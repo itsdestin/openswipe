@@ -31,7 +31,7 @@ HOOK = '''
 '''
 
 
-# Issue #27, found on a real Fedora VM (2026-11-27): the note had no way to appear in Italian, because only the four swipe
+# Issue #27, found on a real Fedora VM (2026-11-27): the note had no way to appear in Italian, because only the five swipe
 # languages got a hook. This one is for every OTHER Latin layout. WHY it must stay this small: it does NOT replace
 # createInputMethod, so those users keep Qt's own input method (and its Hunspell suggestions) exactly as today; it only
 # starts a gesture watcher that, after an unmistakable swipe, drops the stray letter and shows the note. SwipeCapture is told
@@ -108,7 +108,7 @@ def prepare_overrides(stock):
     stock = Path(stock)
     if not (stock / 'en_US').is_dir():
         raise ValueError('Stock Plasma Keyboard English layouts are missing.')
-    targets = re.compile(r'(?:en_(?:US|GB)|(?:es|fr|de)(?:_[A-Za-z]{4})?(?:_(?:[A-Z]{2}|[0-9]{3}))?)')
+    targets = re.compile(r'(?:en_(?:US|GB)|(?:es|fr|de|pl)(?:_[A-Za-z]{4})?(?:_(?:[A-Z]{2}|[0-9]{3}))?)')
     note_only_names = re.compile(r'[a-z]{2,3}(?:_[A-Za-z]{4})?(?:_(?:[A-Z]{2}|[0-9]{3}))?')
     overrides = {}
     for folder in sorted(stock.iterdir()):
@@ -127,14 +127,14 @@ def prepare_overrides(stock):
         except (OSError, ValueError) as error:
             raise ValueError(f'{folder.name}: {error}') from error
     # The note-only set (issue #27): every other Latin layout. WHY errors are skipped here and nowhere above: a layout we do
-    # not recognise just keeps working as stock, and this optional note must never be able to block swiping in the four
+    # not recognise just keeps working as stock, and this optional note must never be able to block swiping in the five
     # supported languages (a failure above still aborts, as before).
     for folder in sorted(stock.iterdir()):
         if not folder.is_dir() or folder.name in overrides or not note_only_names.fullmatch(folder.name):
             continue
-        # WHY not English/Spanish/French/German variants: those are swipe languages (or variants of them that stock-handle
-        # differently); telling their users "swipe works in English..." would be wrong.
-        if folder.name.split('_')[0] in ('en', 'es', 'fr', 'de'):
+        # WHY not English/Spanish/French/German/Polish variants: those are swipe languages (or variants of them that
+        # stock-handle differently); telling their users "swipe works in English..." would be wrong.
+        if folder.name.split('_')[0] in ('en', 'es', 'fr', 'de', 'pl'):
             continue
         try:
             main = folder / 'main.qml'

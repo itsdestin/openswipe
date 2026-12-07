@@ -206,7 +206,7 @@ def main():
                         f.cancel()
                     break
     if a.tatoeba:
-        lang3 = {"es": "spa", "fr": "fra", "de": "deu", "en": "eng"}[a.lang]
+        lang3 = {"es": "spa", "fr": "fra", "de": "deu", "en": "eng", "pl": "pol"}[a.lang]
         total += tatoeba_counts(a.tatoeba, lang3, banned, occ, pages, spell_all, spell_inner)
     write_counts(a.out, occ, pages, spell_all, spell_inner, total, a.keep, a.min_pages, a.lang)
     print(f"language={a.lang} words={total} distinct={len(occ)} written<={a.keep} out={a.out}")

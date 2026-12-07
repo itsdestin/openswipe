@@ -19,8 +19,8 @@
   ],
   "tatoeba_license_notice_sha256": "32bbf7b725f098dd6c63a822684583dc7784b8a15ff929598ac10d7e13a6dce1",
   "language_files": {
-    "release": "language-files-2026-10-23-apostrophes",
-    "baseUrl": "https://github.com/itsdestin/openswipe/releases/download/language-files-2026-10-23-apostrophes/",
+    "release": "language-files-2026-12-03-pl",
+    "baseUrl": "https://github.com/itsdestin/openswipe/releases/download/language-files-2026-12-03-pl/",
     "odcTerms": {
       "path": "ODC-By-1.0.txt",
       "sha256": "b1c4de4bf91c95eec945ea7cbe0575fd52e7ee8fa430acb01d323d8214b1c482",
@@ -88,6 +88,18 @@
       "vocabBytes": 2521087,
       "contributorsSha256": "2808ec41ba8114f604e16644f777f829408a83d6b2fc34203863f99f45d0a2a7",
       "contributorsBytes": 15157
+    },
+    "pl": {
+      "language": "pl",
+      "locales": [
+        "pl_PL"
+      ],
+      "modelSha256": "4b1371162de7444f8395d50a3d7f7a91e3ca4cc97d6718b9763ee7db6d172ed8",
+      "modelBytes": 27175672,
+      "vocabSha256": "8321bc9d0253c9ef354ddd7803912a7466f1851ebb3940343a4ef235d0d9b8cd",
+      "vocabBytes": 6053411,
+      "contributorsSha256": "c2b603e966492e751d292969514ea31894a353f451aba5628d7b446f785424f5",
+      "contributorsBytes": 6713
     }
   },
   "dictionary_sha256": "70ff45c76412fb8de1a9c47b204d5982344a8a1bbce23945af7d7dc27f9e84bb",
@@ -111,11 +123,16 @@
       "path": "de.combined",
       "sha256": "a17e4b71e07f6304643b8f474b29b837432824c6879f60e11734e3f9772e7f71",
       "bytes": 2217177
+    },
+    "pl": {
+      "path": "pl.combined",
+      "sha256": "22ac371c533066ac68a7ca8e31899b0b23ffc84ce0e25f50ea0ff63b2e6f0b77",
+      "bytes": 5411259
     }
   },
   "word_list_source": {
-    "url": "https://github.com/itsdestin/openswipe/releases/download/language-files-2026-10-23-apostrophes/SHA256SUMS",
-    "sha256": "5cbb2e0aa46ab18bf05c3261ce42fd725f2f61e5fc0db852a918eb93fd2d0318"
+    "url": "https://github.com/itsdestin/openswipe/releases/download/language-files-2026-12-03-pl/SHA256SUMS",
+    "sha256": "5a5e165b95f4ef10361bb864cd03e00e7631316764b751b3bc2018452c4bd9da"
   },
   "trained_models": {
     "release": "models-2026-10-23",

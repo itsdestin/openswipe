@@ -1,6 +1,6 @@
 # Texting abbreviations and slang
 
-`LANG.tsv` (en, es, fr, de): short forms people really type in messages (lol, idk, wyd; jaja, xq; mdr, jsp;
+`LANG.tsv` (en, es, fr, de, pl): short forms people really type in messages (lol, idk, wyd; jaja, xq; mdr, jsp;
 lg, vllt) that the web-text word lists count too rarely, or mark "not a word". The keyboard adds them to that
 language's swipe dictionary when it starts, so they can be swiped and completed out of the box.
 

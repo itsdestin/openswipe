@@ -1,8 +1,9 @@
 # Language files (word lists, next-word and swipe-ranking data)
 
-For English, Spanish, French and German the keyboard needs: a word-level trigram file (`<lang>.ngram`), a word list
+For English, Spanish, French, German and Polish the keyboard needs: a word-level trigram file (`<lang>.ngram`), a word list
 (`<lang>.vocab.tsv`) and a Tatoeba credit file (`<lang>-CONTRIBUTORS.txt`). They are **not stored in this repository**.
-They are published once as the GitHub release `language-files-2026-10-23-apostrophes`, and every build downloads them
+They are published once as the GitHub release `language-files-2026-12-03-pl` (the en/es/fr/de files are byte for byte
+those of the earlier `language-files-2026-10-23-apostrophes`), and every build downloads them
 by SHA-256 (`language_files` and `multilingual_context_models` in `../assets.lock.json`). `scripts/fetch-assets.py`
 puts them in `assets/language-files/`, `scripts/dict/language_pack.py` copies them into `assets/language-packs/`, and the
 installer and packages ship that folder. A file that does not match its pin is refused at build time and again at run time.
@@ -22,18 +23,18 @@ What stays in this folder: `TATOEBA-CC-BY-2.0-FR.txt` (the Tatoeba terms, pinned
   every word, frequency and flag of the Android LatinIME US English list, Apache-2.0 (`Apache-2.0.txt`).
 - No third-party model weights are in these files.
 
-Each pack manifest (`es.json`, `fr.json`, `de.json`) records `contextLicense` with id `ODC-By-1.0 AND CC-BY-2.0-FR` and the
+Each pack manifest (`es.json`, `fr.json`, `de.json`, `pl.json`) records `contextLicense` with id `ODC-By-1.0 AND CC-BY-2.0-FR` and the
 hashes of the credit, Tatoeba, ODC-By and notice texts; the loader compares all of it with the repository lock, so a
 manifest cannot vouch for itself (schema 3, compatibility `swipekb-open-v1`; older packs are refused). English has no
 manifest of its own (its dictionary installs as `dict/en_swipe.combined`); the loader checks the same files against the same lock.
 
 ## How the keyboard uses them
 
-- Spanish, French, German: swipe ranking, next-word suggestions and completions use the language's n-gram.
+- Spanish, French, German, Polish: swipe ranking, next-word suggestions and completions use the language's n-gram.
 - English: when `language-packs/en.ngram` + `en.vocab.tsv` and their credit/licence texts are present and verified,
   English uses them for next-word suggestions, completions and swipe ranking.
   If any of them is missing or fails verification, English swipes and completes from its dictionary, without suggestions.
-- If a Spanish, French or German file is missing or fails verification, that language still swipes and types with its
+- If a Spanish, French, German or Polish file is missing or fails verification, that language still swipes and types with its
   dictionary; only the suggestions are switched off.
 
 ## Trained models (release `models-2026-10-23`)

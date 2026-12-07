@@ -53,7 +53,7 @@ class LanguageAdviceTests(unittest.TestCase):
     def test_unsupported_system_language_with_no_config_says_swipe_is_unavailable(self):
         summary, advice = setup.language_advice(self.env(LANG='it_IT.UTF-8'))
         self.assertEqual(summary, 'Keyboard languages: it_IT (swipe not available).')
-        self.assertIn('English, Spanish, French and German', advice)
+        self.assertIn('English, Spanish, French, German and Polish', advice)
         self.assertIn(GLOBE, advice)
 
     def test_first_language_unsupported_but_a_later_one_works_says_to_switch(self):
@@ -179,14 +179,14 @@ class LanguageAdviceTests(unittest.TestCase):
         _, text = self.run_main('enable', self.env(LANG='it_IT.UTF-8'))
         self.assertIn('OpenSwipe enabled. Keyboard languages: it_IT (swipe not available).', text)
         _, text = self.run_main('enable', self.env(LANG='en_US.UTF-8'))
-        self.assertIn('OpenSwipe enabled. Swipe works in English, Spanish, French and German', text)
+        self.assertIn('OpenSwipe enabled. Swipe works in English, Spanish, French, German and Polish', text)
         self.assertNotIn('assumed', text)
 
     def test_enable_keeps_the_english_is_assumed_caveat(self):
         # Review: with no language variables anywhere, English is only a guess; the success line must still say so.
         self.systemctl.return_value = mock.Mock(returncode=1, stdout='')
         _, text = self.run_main('enable', self.env())
-        self.assertIn('OpenSwipe enabled. Swipe works in English, Spanish, French and German', text)
+        self.assertIn('OpenSwipe enabled. Swipe works in English, Spanish, French, German and Polish', text)
         self.assertIn('No language setting was found in this terminal, so English is assumed.', text)
 
 

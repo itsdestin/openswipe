@@ -188,7 +188,7 @@ class LanguagePacks(unittest.TestCase):
                 self.module.generate('fr', root, out)
             self.assertEqual(snapshot(), corrupt)
 
-    def test_normal_preparation_builds_all_three_packs_from_pinned_cache_without_network(self):
+    def test_normal_preparation_builds_every_pack_from_pinned_cache_without_network(self):
         from unittest import mock
         assets = self.generator_inputs()
         spec = importlib.util.spec_from_file_location('fetch_assets', ROOT/'scripts/fetch-assets.py')
@@ -202,7 +202,7 @@ class LanguagePacks(unittest.TestCase):
                 fetcher.prepare_language_packs(root)
             after = {p.name: (p.read_bytes(), p.stat().st_mtime_ns) for p in (root/'language-packs').iterdir()}
             self.assertEqual(before, after)
-            for language in ('es', 'fr', 'de'):
+            for language in ('es', 'fr', 'de', 'pl'):
                 manifest = json.loads((root/f'language-packs/{language}.json').read_text())
                 self.assertEqual(manifest['id'], f'fineweb-{language}')
                 self.assertNotIn('experimental', manifest)

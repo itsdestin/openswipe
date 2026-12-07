@@ -38,14 +38,14 @@ struct TextingWord { QString word; int strength = 0; bool swear = false; };
 // column count, strength outside 1..255, a word with anything but letters, a very long word) is skipped and the
 // good lines still count. A repeated word keeps its strongest line. At most 2000 words are read.
 std::vector<TextingWord> parseTextingWords(const QByteArray &tsv, const QString &language);
-// The list for a language ("en", "es", "fr", "de"; anything else gives an empty list). Test hook: when the
+// The list for a language ("en", "es", "fr", "de", "pl"; anything else gives an empty list). Test hook: when the
 // environment variable SWIPEKB_TEXTING_WORDS names a folder holding LANG.tsv, that file is used INSTEAD of the built-in
 // one, and an unreadable file there gives an empty list (never the built-in one, so a test can prove "ignored").
 std::vector<TextingWord> textingWords(const QString &language);
 // The same list as the (word, strength) pairs the engines' word-insert functions take.
 std::vector<std::pair<std::string, int>> textingWordPairs(const QString &language);
 // The built-in list of words shown with a capital letter (packaging/capitals/LANG.tsv, for swipekb::Capitals::fromTsv)
-// for en, es and fr; empty for German (the dictionary keeps its own capitals) or any other language.
+// for en, es, fr and pl; empty for German (the dictionary keeps its own capitals) or any other language.
 QByteArray capitalsList(const QString &language);
 // capitalsList(language) as the engine's table, built once per language (nullptr for German and unknown languages).
 // WHY inline here: only programs that also link the engine (the keyboards, Gaming Mode, the tools) call it, so the
