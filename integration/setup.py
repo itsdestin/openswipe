@@ -25,6 +25,7 @@ try:
     from layout import build_overlay
     import learning
     import plasma69
+    import settings
 except Exception as _import_error:   # noqa: BLE001
     # WHY (review, card #502): KDE starts the keyboard through "launch". If an update was cut off half way, these files
     # can be a mix of old and new versions and fail to load; then there must still be a keyboard: KDE's plain one.
@@ -814,7 +815,7 @@ class Controller:
         try:
             if self.front_end == 'plasma69':
                 return plasma69.build_packages(self.system_data_dirs(), self.data / 'overlay')
-            build_overlay(self.stock, self.layouts)
+            build_overlay(self.stock, self.layouts, settings.load())
             return []
         except (OSError, ValueError) as error:
             raise SetupError(str(error)) from error
@@ -897,9 +898,37 @@ def confirm_activation(controller, assume_yes=False, always_available=False):
     return True
 
 
+def settings_command(arguments):
+    try:
+        if arguments:
+            lines = settings.apply_cli(arguments)
+        else:
+            # WHY a window only on a desktop session: tests and ssh sessions keep the plain text output.
+            window = Path(__file__).resolve().parent / 'swipekb-settings'
+            if window.is_file() and os.access(window, os.X_OK) and (
+                    os.environ.get('WAYLAND_DISPLAY') or os.environ.get('DISPLAY')):
+                os.execv(str(window), [str(window)])
+            lines = settings.apply_cli([])
+    except ValueError as error:
+        print('swipe-keyboard settings: ' + str(error), file=sys.stderr)
+        return 2
+    for line in lines:
+        print(line)
+    if arguments:
+        print('Restart the keyboard (or log out and back in) to apply the change.')
+    return 0
+
+
 def main():
+    # WHY before argparse: the settings values are free-form, and the shared parser would read them as
+    # a learning action. `settings` stays listed in the main help as well.
+    if sys.argv[1:2] == ['settings']:
+        if os.geteuid() == 0:
+            print('Run as your normal desktop user, not root or sudo.', file=sys.stderr)
+            return 2
+        return settings_command(sys.argv[2:])
     parser = argparse.ArgumentParser(description='Standalone swipe typing')
-    parser.add_argument('action', choices=('check', 'enable', 'disable', 'launch', 'learning'))
+    parser.add_argument('action', choices=('check', 'enable', 'disable', 'launch', 'learning', 'settings'))
     parser.add_argument('learning_action', nargs='?', choices=('on', 'off', 'forget', 'status'),
                         help='with `learning`: turn learning from your typing on or off, erase it, or show its status')
     parser.add_argument('--yes', action='store_true', help='Explicitly accept the displayed activation changes without prompting')

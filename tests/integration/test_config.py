@@ -215,7 +215,7 @@ class NativeConfig(unittest.TestCase):
         import shutil
         source = self.base / 'source'
         source.mkdir()
-        for name in ('CMakeLists.txt', 'config.cpp'):
+        for name in ('CMakeLists.txt', 'config.cpp', 'settings.cpp'):
             shutil.copy2(ROOT / 'integration' / name, source / name)
         build = self.base / 'build'
         subprocess.run(['cmake', '-S', str(source), '-B', str(build)],

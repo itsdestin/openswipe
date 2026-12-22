@@ -118,6 +118,17 @@ Preserve `~/.local/share/swipe-keyboard/setup-state.json` (or its XDG equivalent
 - Alternatives and whole-word deletion require reliable field/cursor/selection information. Changed or unavailable context intentionally clears replacement authority or falls back to ordinary deletion.
 - An application edit that is never reported to the input method cannot be detected reliably. Firefox physical Ctrl+A/Delete can leave stale field information and cause an extra leading space on the next swipe.
 
+## Keyboard size and extra keys
+
+The keyboard starts at the size Plasma Keyboard gives it. `swipe-keyboard settings` opens a small window (on a desktop session; otherwise it prints the values) with three options, stored in `$XDG_CONFIG_HOME/swipe-keyboard/settings.json`:
+
+- **Width** (30-100 %): side margins on every key row. The panel background keeps its normal strip.
+- **Height** (40-100 %): caps the panel height through the keyboard style; Qt narrows the keys in proportion. 100 % keeps Plasma's own height (about 30 % of the screen).
+- **Extra keys row** (off by default): one more row with Escape, Tab, the four arrows and Ctrl+A/C/X/V/Z (select all, copy, cut, paste, undo) for the five swipe languages. The arrows and shortcuts act on the focused field like a physical keyboard; the row does not appear in other languages.
+
+The same values can be set without the window: `swipe-keyboard settings width 80`, `height 70`, `extra-keys on` (or `off`), `reset`. Changes apply the next time the keyboard starts (log out and back in, or restart the On-Screen Keyboard). On Plasma 6.9's own front end the settings window opens, but width/height and the extra row currently apply only to the Qt Virtual Keyboard front end used by Plasma 6.7/6.8, the Flatpak and the standalone keyboard.
+
+
 ## Learning from your typing (off by default)
 
 When switched on, the keyboard remembers, on this computer only: words you use that the language files do not know (names, slang) once you have used them twice; how often you use ordinary words; and which word you usually write after another. Suggestions and swipes then favour them, a little at first and more as the evidence grows; the language files' own order always stays the base. A swear word you typed or swiped yourself may be offered like any other word; one you never used is never offered out of the blue. Use fades with a half-life of about 45 days, and each language keeps a bounded list (4,000 words, 12,000 pairs).

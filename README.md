@@ -169,6 +169,8 @@ Then touch a text field. Trouble removing? See the [recovery guide](docs/install
 - **Languages:** enable them in the keyboard's **On-Screen Keyboard** settings (Flatpak app: the command in its install section), then use the globe key.
 - **Move the cursor:** slide along the Space bar.
 - **Learning** (off by default): remembers your names and slang on this device only. `swipe-keyboard learning on`, `off` or `forget`. [Details](docs/install-details.md#learning-from-your-typing-off-by-default)
+- **Size and extra keys:** `swipe-keyboard settings` opens a small window for keyboard width, height and an optional row with arrows and copy/cut/paste/undo/select-all keys. [Details](docs/install-details.md#keyboard-size-and-extra-keys)
+- **Size and extra keys:** `swipe-keyboard settings` opens a small window for keyboard width, height and an optional row with arrows and copy/cut/paste/undo/select-all keys. [Details](docs/install-details.md#keyboard-size-and-extra-keys)
 
 ## How good is it
 

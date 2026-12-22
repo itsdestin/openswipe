@@ -278,6 +278,43 @@ class LayoutTests(unittest.TestCase):
             if (stock / 'ru_RU').is_dir():   # non-Latin: untouched
                 self.assertEqual((dst / 'ru_RU/main.qml').read_bytes(), (stock / 'ru_RU/main.qml').read_bytes())
 
+    # ---- Size and extra keys settings ---------------------------------------------------------------
+    def test_default_options_keep_the_previous_hook_exactly(self):
+        self.assertEqual(self.layout.patch_layout(STOCK, options=self.layout.DEFAULT_OPTIONS),
+                         self.layout.patch_english(STOCK))
+
+    def test_size_settings_add_ratios_and_margins_only_to_top_level_rows(self):
+        rows = STOCK.replace('    SpaceKey {}',
+                             '    KeyboardRow {\n        KeyboardRow { Key { text: "nested" } }\n        SpaceKey {}\n    }')
+        result = self.layout.patch_layout(rows, options={'width': 80, 'height': 70})
+        self.assertIn('swipekbWidthRatio: 0.8', result)
+        self.assertIn('swipekbHeightRatio: 0.7', result)
+        self.assertEqual(result.count('Layout.leftMargin: swipeLayout.swipekbSideMargin'), 1)
+        self.assertEqual(result.count('Layout.rightMargin: swipeLayout.swipekbSideMargin'), 1)
+        self.assertIn('keyboardDesignMaximumHeight', result)
+        self.assertNotIn('SwipekbCtrlKey', result)
+
+    def test_extra_keys_row_is_opt_in_and_only_for_swipe_languages(self):
+        enabled = self.layout.patch_layout(STOCK, options={'extraKeys': True})
+        self.assertIn('SwipekbCtrlKey', enabled)
+        self.assertIn('Qt.Key_Left', enabled)
+        self.assertIn('Qt.ControlModifier', enabled)
+        self.assertIn('import QtQuick.VirtualKeyboard.Components', enabled)
+        self.assertNotIn('SwipekbCtrlKey', self.layout.patch_layout(STOCK))
+        # Note-only languages keep Qt's own layout: no row, no margins, no style changes.
+        note = self.layout.patch_layout(STOCK, note_only=True, options={'width': 80, 'height': 70, 'extraKeys': True})
+        for unexpected in ('SwipekbCtrlKey', 'swipekbSideMargin', 'keyboardDesignMaximumHeight'):
+            self.assertNotIn(unexpected, note)
+
+    def test_build_overlay_applies_options_to_swipe_languages(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            src, dst = Path(tmp) / 'stock', Path(tmp) / 'overlay'
+            (src / 'en_US').mkdir(parents=True)
+            (src / 'en_US/main.qml').write_text(STOCK)
+            self.layout.build_overlay(src, dst, {'width': 60, 'height': 50, 'extraKeys': True})
+            result = (dst / 'en_US/main.qml').read_text()
+            self.assertIn('swipekbWidthRatio: 0.6', result)
+            self.assertIn('SwipekbCtrlKey', result)
 
 if __name__ == '__main__':
     unittest.main()
